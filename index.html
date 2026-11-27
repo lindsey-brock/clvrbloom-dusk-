@@ -16,8 +16,8 @@
   --ink-soft:#E9D8C3;
   --muted:#D9CCB8;
   --rule:rgba(252,235,214,.2);
-  --gold:#F4C84E;
-  --gold-rgb:244,200,78;
+  --gold:#FE7539;
+  --gold-rgb:254,117,57;
   --accent:#FE7539;
   --ln:252,235,214;
   --btn-bg:rgba(10,23,86,.35);
@@ -59,7 +59,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 .lede{margin:0;font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.45;letter-spacing:.01em;max-width:30ch;color:var(--ink-soft)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 52px;margin-top:6px}
 .btn{font:inherit;font-size:17px;font-weight:500;color:var(--ink);background:var(--btn-bg);cursor:pointer;border:1.5px solid var(--ink);border-bottom-width:6px;border-radius:2px;padding:16px 26px 13px;min-height:52px;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
-.btn:hover{background:var(--ink);color:var(--night);box-shadow:0 0 34px rgba(244,200,78,.35)}
+.btn:hover{background:var(--ink);color:var(--night);box-shadow:0 0 34px rgba(254,117,57,.35)}
 .btn:active{transform:translateY(2px)}
 .link{font-size:17px;font-weight:500;color:var(--ink);text-decoration:none;border-bottom:1.5px dashed var(--ink);padding-bottom:4px}
 .link:hover{color:var(--gold);border-color:var(--gold)}
@@ -196,7 +196,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   const clamp=(v,a,b)=>v<a?a:v>b?b:v, ease3=x=>1-Math.pow(1-x,3), rnd=(a,b)=>a+Math.random()*(b-a);
   const DUR=reduced?1:1600;
   // colour theme for this version
-  const TH={"light": false, "pal": [[255, 90, 165], [154, 130, 240], [65, 103, 242], [255, 214, 82], [240, 79, 135], [254, 117, 57], [252, 240, 225]], "fly": [[244, 200, 78], [255, 214, 82], [254, 150, 80], [255, 226, 140]], "sky": ["#0B2290", "#0A1660", "#130604"], "neb": "10,47,189", "nebA": 0.32, "dust": "252,235,214", "horizon": ["254,117,57", "240,79,135"], "grass": ["#1C0D07", "#0E0100"], "stem": {"halo": "154,130,240", "haloA": 0.06, "body": "62,47,35", "rim": "252,235,214", "rimA": 0.55}, "hair": "255,244,230", "occ": "8,24,110", "halo": "65,103,242", "orb": ["255,236,210", "154,130,240", "255,226,190", "154,130,240"], "seedDark": null};
+  const TH={"light": false, "pal": [[255, 90, 165], [154, 130, 240], [65, 103, 242], [255, 214, 82], [240, 79, 135], [254, 117, 57], [252, 240, 225]], "fly": [[244, 200, 78], [255, 214, 82], [254, 150, 80], [255, 226, 140]], "sky": ["#0B2290", "#0A1660", "#130604"], "neb": "10,47,189", "nebA": 0.32, "dust": "252,235,214", "horizon": ["254,117,57", "240,79,135"], "grass": ["#1C0D07", "#0E0100"], "stem": {"halo": "154,130,240", "haloA": 0.06, "body": "62,47,35", "rim": "252,235,214", "rimA": 0}, "hair": "255,244,230", "occ": "8,24,110", "halo": "65,103,242", "orb": ["255,236,210", "154,130,240", "255,226,190", "154,130,240"], "seedDark": null};
   const ADD=TH.light?'source-over':'lighter';
 
   // star colours for the seed tips and their dust
@@ -352,7 +352,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     for(let i=0;i<N;i++){ const s=seeds[i]; if(s.gone) continue; s.pend=true;
       const sc=rot[i*12]*.5+rot[i*12+1]*.6+rot[i*12+2]*.4; if(sc>best){best=sc;gi=i;} }
     for(let i=0;i<N;i++){ if(i===gi||!seeds[i].pend) continue; pending.push({i,at:t+Math.random()*240,kind:'burst'}); }
-    if(gi>=0){ seeds[gi].lit=true; seeds[gi].col=3; pending.push({i:gi,at:t+520,kind:'guide'}); }
+    if(gi>=0){ seeds[gi].lit=true; seeds[gi].col=5; pending.push({i:gi,at:t+520,kind:'guide'}); }
     gust=Math.min(1.6,gust+1.2);
   }
   function regrow(at){
