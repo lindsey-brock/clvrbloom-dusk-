@@ -31,7 +31,7 @@ html,body{background:var(--night);color:var(--ink)}
 body{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));font-family:var(--body)}
 .page{position:relative;overflow:hidden;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));height:max(680px, 100svh);background:var(--night)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#sky{z-index:0}#fx{z-index:1}
+#sky{z-index:0}#fx{z-index:1}#fairy3d{z-index:1;pointer-events:none;display:none}
 .track{position:relative;z-index:2;display:flex;width:200%;height:100%;transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
 .pane{width:50%;height:100%;position:relative;min-width:0;box-sizing:border-box}
 .gutter{padding-inline:max(16px, env(safe-area-inset-left, 0px), 4.2vw) max(16px, env(safe-area-inset-right, 0px), 2.5vw)}
@@ -153,6 +153,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 <div class="page" id="page">
   <canvas id="sky" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <canvas id="fairy3d" aria-hidden="true"></canvas>
   <div class="track" id="track">
 
     <div class="pane hero gutter" id="hero">
@@ -597,9 +598,10 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     ctx.restore();
   }
   function drawFairies(t,hx,hy,R){
-    if(reduced){fairyDust.length=0;return;}
+    const layer=window.dandelionFairies3D;
+    if(reduced){fairyDust.length=0;if(layer)layer.hide();return;}
     drawFairyDust(t);
-    if(sp(t)>.2 || (wished&&!fairyCue)) return;
+    if(sp(t)>.2 || (wished&&!fairyCue)){if(layer)layer.hide();return;}
     for(let i=0;i<3;i++){
       let f=fairyPose(i,t,hx,hy,R);
       if(fairyCue){
@@ -616,12 +618,25 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
         }
       }
       const prev=fairyFlight[i],r=fairyRoutes[i];
-      if(f.alpha>.03&&prev&&t-r.emit>rnd(95,150)&&fairyDust.length<90){
+      if(f.alpha>.03&&prev&&t-r.emit>rnd(75,125)&&fairyDust.length<100){
         r.emit=t;const d=Math.hypot(f.x-prev.x,f.y-prev.y);
-        if(d>0.15||Math.random()<.22)fairyDust.push({x:f.x+rnd(-3,3),y:f.y+f.size*.16+rnd(-3,3),vx:rnd(-5,5),vy:rnd(1,8),born:t,life:rnd(850,1650),r:rnd(.4,.96),alpha:rnd(.18,.48)*f.alpha,color:fairyColors[i].wing,ph:rnd(0,6.28)});
+        if(d>0.15||Math.random()<.22)fairyDust.push({x:f.x-(f.vx||0)*.055+rnd(-2,2),y:f.y+f.size*.16-(f.vy||0)*.035+rnd(-2,2),vx:rnd(-4,4),vy:rnd(1,6),born:t,life:rnd(1000,1900),r:rnd(.45,1.05),alpha:rnd(.25,.58)*f.alpha,color:fairyColors[i].wing,ph:rnd(0,6.28)});
       }
       fairyFlight[i]=f;
-      if(f.alpha>.01) drawFairy(f,t,i,!!(fairyCue&&i===0));
+      if(f.alpha>.01){
+        if(!layer) drawFairy(f,t,i,!!(fairyCue&&i===0));
+        else{
+          // The same subtle canvas halo and dust remain underneath the
+          // transparent true-3D fairy canvas.
+          ctx.save();ctx.globalCompositeOperation=ADD;ctx.globalAlpha=f.alpha;
+          const size=f.size, aura=ctx.createRadialGradient(f.x,f.y-size*.16,0,f.x,f.y-size*.16,size*1.65), c=fairyColors[i].wing;
+          aura.addColorStop(0,'rgba('+c+',.23)');aura.addColorStop(.24,'rgba('+c+',.11)');aura.addColorStop(.56,'rgba('+c+',.035)');aura.addColorStop(1,'rgba('+c+',0)');
+          ctx.fillStyle=aura;ctx.fillRect(f.x-size*1.8,f.y-size*1.95,size*3.6,size*3.6);ctx.restore();
+        }
+      }
+    }
+    if(layer&&!layer.render(fairyFlight,t,W,H,!!fairyCue)){
+      for(let i=0;i<3;i++){const f=fairyFlight[i];if(f&&f.alpha>.01)drawFairy(f,t,i,!!(fairyCue&&i===0));}
     }
     if(t-touchAt<500){
       const u=clamp((t-touchAt)/500,0,1);
@@ -865,5 +880,170 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 })();
 </script>
 
+<script type="module">
+/*
+ * A separate transparent WebGL layer: real 3D fairy geometry with articulated
+ * limbs, animated translucent wings, layered leaf dresses and sculpted hair.
+ * Canvas remains the authority for position, timing, dust, seed burst and navigation.
+ * A WebGL or module-load failure leaves the existing 2D rig fully usable.
+ */
+(async()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const canvas=document.getElementById('fairy3d'),page=document.getElementById('page');
+  let renderer;
+  const fallback=()=>{canvas.style.display='none';page.dataset.fairyRenderer='canvas';delete window.dandelionFairies3D;try{renderer?.dispose();}catch{}};
+  try{
+    let T;
+    try{T=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js')}
+    catch{T=await import('https://unpkg.com/three@0.160.1/build/three.module.js')}
+    renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
+    renderer.setClearColor(0x000000,0);renderer.outputColorSpace=T.SRGBColorSpace;
+    const scene=new T.Scene(),camera=new T.OrthographicCamera(0,1,1,0,.1,1000);camera.position.set(0,0,240);
+    const ambient=new T.HemisphereLight(0xe5faff,0x413866,1.75);scene.add(ambient);
+    const key=new T.DirectionalLight(0xfff0ce,2.1);key.position.set(-80,140,170);scene.add(key);
+    const fill=new T.DirectionalLight(0xa6e6ff,1.65);fill.position.set(120,40,-80);scene.add(fill);
+    const front=new T.DirectionalLight(0xf1edff,.65);front.position.set(0,0,150);scene.add(front);
+    const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Y=V(0,1,0);
+    const sphere=new T.SphereGeometry(1,14,10),tube=new T.CylinderGeometry(1,1,1,10,1),point=new T.SphereGeometry(1,10,8);
+    const palette=[
+      {skin:0xffe6c6,hair:0x9e8d70,leaf:0x79c6ab,shade:0x3e7779,wing:0xd9ffe9},
+      {skin:0xd5fff0,hair:0x74abaf,leaf:0x6abfb6,shade:0x256b88,wing:0xa0f8ff},
+      {skin:0xf1e8ff,hair:0xa69ac3,leaf:0xb1a3da,shade:0x68679e,wing:0xd8c8ff}
+    ];
+    const mat=(color,emissive=0x9edee5,e=.24,extra={})=>new T.MeshStandardMaterial({color,roughness:.7,metalness:0,emissive,emissiveIntensity:e,...extra});
+    function mesh(parent,g,m,x=0,y=0,z=0,sx=1,sy=1,sz=1){const obj=new T.Mesh(g,m);obj.position.set(x,y,z);obj.scale.set(sx,sy,sz);parent.add(obj);return obj}
+    function segment(parent,m,r1,r2){const g=new T.CylinderGeometry(r2,r1,1,10,1),obj=mesh(parent,g,m);return {obj,r1,r2}}
+    function aim(seg,a,b){const d=b.clone().sub(a);seg.obj.position.copy(a).add(b).multiplyScalar(.5);seg.obj.quaternion.setFromUnitVectors(Y,d.clone().normalize());seg.obj.scale.set(1,Math.max(d.length(),.001),1)}
+    function limb(parent,skin,far=false){
+       return {upper:segment(parent,skin,far?1.8:2.05,far?1.3:1.55),lower:segment(parent,skin,far?1.4:1.65,.83),joint:mesh(parent,sphere,skin,0,0,0,1.4,1.5,1.35),foot:mesh(parent,sphere,skin,0,0,0,1.05,2.5,1.18)};
+    }
+    function poseLimb(l,a,b,c,foot){
+       aim(l.upper,a,b);aim(l.lower,b,c);l.joint.position.copy(b);l.foot.position.copy(c).add(foot.clone().multiplyScalar(.45));l.foot.quaternion.setFromUnitVectors(Y,foot.clone().normalize());
+    }
+    function arm(parent,skin){
+       return {upper:segment(parent,skin,1.27,1.05),lower:segment(parent,skin,1.05,.72),joint:mesh(parent,sphere,skin,0,0,0,1,1,1),hand:mesh(parent,sphere,skin,0,0,0,1.15,1.65,.8)};
+    }
+    function poseArm(l,a,b,c){aim(l.upper,a,b);aim(l.lower,b,c);l.joint.position.copy(b);l.hand.position.copy(c);l.hand.quaternion.setFromUnitVectors(Y,c.clone().sub(b).normalize())}
+    // Rounded lathed torso: a continuous curved surface rather than flat shapes.
+    const torsoG=new T.LatheGeometry([[.1,-7],[3.4,-5.5],[4.3,-1],[3.1,3],[4,7],[5.3,10],[4.2,12],[2.5,13],[.1,13.7]].map(p=>new T.Vector2(...p)),20);
+    const petalG=(()=>{
+      const pos=[],uv=[],idx=[],rows=9,cols=6;
+      for(let r=0;r<=rows;r++){const u=r/rows,w=Math.sin(Math.PI*u)**.82*5.2;
+        for(let c=0;c<=cols;c++){const v=c/cols*2-1;pos.push(v*w,-u*19,3.8+u*5.6+(1-v*v)*Math.sin(Math.PI*u)*2.1);uv.push(c/cols,u)}}
+      for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const a=r*(cols+1)+c,b=a+cols+1;idx.push(a,b,a+1,b,b+1,a+1)}
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g
+    })();
+    function wingGeometry(length,height,width,bow){
+      const ps=[],uv=[],ix=[],N=15,M=8;
+      const evalP=(u,v)=>{
+        const spineX=length*u,spineY=height*u+Math.sin(Math.PI*u)*height*.15;
+        const w=width*Math.pow(Math.sin(Math.PI*u),.8),norm=Math.hypot(length,height)||1;
+        return V(spineX+v*w*(-height/norm),spineY+v*w*(length/norm),bow*Math.sin(Math.PI*u)*(1-.64*v*v)+v*1.3*Math.sin(Math.PI*u));
+      };
+      for(let a=0;a<=N;a++)for(let b=0;b<=M;b++){const u=a/N,v=b/M*2-1,q=evalP(u,v);ps.push(q.x,q.y,q.z);uv.push(b/M,u)}
+      for(let a=0;a<N;a++)for(let b=0;b<M;b++){const q=a*(M+1)+b,k=q+M+1;ix.push(q,k,q+1,k,k+1,q+1)}
+      const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return {g,evalP}
+    }
+    const upperWing=wingGeometry(28,32,8,5.4),lowerWing=wingGeometry(20,-6,7.7,3.7);
+    function makeWing(parent,side,p){
+      const hinge=new T.Group();hinge.position.set(side*2.7,10,-3.3);parent.add(hinge);
+      const shape=new T.Group();shape.scale.x=side;hinge.add(shape);
+      const wm=new T.MeshPhysicalMaterial({color:p.wing,emissive:p.wing,emissiveIntensity:.32,roughness:.3,metalness:.1,transparent:true,opacity:.58,side:T.DoubleSide,depthWrite:false,clearcoat:1,iridescence:.6,iridescenceIOR:1.4});
+      const veinM=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.43,depthWrite:false});
+      for(const wing of [upperWing,lowerWing]){
+        mesh(shape,wing.g,wm);
+        const line=(pts)=>{const g=new T.BufferGeometry().setFromPoints(pts);shape.add(new T.Line(g,veinM))};
+        line(Array.from({length:15},(_,j)=>wing.evalP(j/14,0).add(V(0,0,.09))));
+        for(const v of [-1,1])for(const u of [.25,.48,.68]){
+          const pts=Array.from({length:6},(_,j)=>wing.evalP(Math.min(.97,u+j*.045),v*j/5).add(V(0,0,.1)));line(pts);
+        }
+        for(const v of [-1,1])line(Array.from({length:16},(_,j)=>wing.evalP(j/15,v).add(V(0,0,.08))));
+      }
+      return {hinge,wm,veinM,side};
+    }
+    function makeFairy(i){
+      const p=palette[i],root=new T.Group(),body=new T.Group();scene.add(root);root.add(body);root.visible=false;
+      const skin=mat(p.skin,0xd3f7de,.25),leaf=mat(p.leaf,p.leaf,.25),dark=mat(p.shade,p.leaf,.14),hair=mat(p.hair,p.hair,.13),eye=mat(0x253845,0x111722,.02),starMat=new T.MeshBasicMaterial({color:0xfff7ce});
+      mesh(body,torsoG,leaf,0,0,0,1,1,.6);
+      mesh(body,sphere,skin,0,14,0,1.9,3.8,1.9);
+      const head=new T.Group();head.position.set(0,23,0);body.add(head);
+      mesh(head,sphere,skin,0,0,0,5.3,6.6,4.7);
+      mesh(head,sphere,skin,0,-.8,4.4,1.1,1.55,1.5);
+      mesh(head,sphere,eye,-1.9,1,4.25,.7,.42,.32);mesh(head,sphere,eye,1.9,1,4.25,.7,.42,.32);
+      for(const side of [-1,1]){
+        const ear=mesh(head,sphere,skin,side*5.2,.7,-.15,1.1,2.1,.9);ear.rotation.z=-side*.6;
+      }
+      // Sculpted scalp and curved locks. Hair is articulated at the back.
+      mesh(head,sphere,hair,0,2.5,-1.45,5.7,5.9,4.65);
+      const hairFlow=new T.Group();hairFlow.position.set(0,1,-3.6);head.add(hairFlow);
+      for(let j=0;j<7;j++){
+        const a=(j-3)*1.12,curve=new T.CatmullRomCurve3([V(a,3,0),V(a*.9,0,-2),V(a*.5,-5,-4),V(a*.25-1,-11,-6-Math.abs(a)*.35)]);
+        mesh(hairFlow,new T.TubeGeometry(curve,10,.88-.035*Math.abs(j-3),6,false),hair);
+      }
+      // A three-dimensional layered petal skirt fitted around the waist.
+      const petals=[];
+      for(let j=0;j<9;j++){const h=new T.Group();body.add(h);h.position.y=-4;h.rotation.y=j*Math.PI*2/9;mesh(h,petalG,j%2?dark:leaf);petals.push(h)}
+      const wings=[makeWing(body,-1,p),makeWing(body,1,p)];
+      const legs=[limb(body,skin,true),limb(body,skin,false)],arms=[arm(body,skin),arm(body,skin)];
+      // Wand lives in screen-aligned root space so its tip can hit the exact
+      // 2D flower coordinate even when the fairy's body turns in 3D.
+      const wand=segment(root,mat(0xffd789,0xffd789,.7),.26,.19),spark=mesh(root,point,starMat,0,0,0,.9,.9,.9);
+      wand.obj.visible=i===0;spark.visible=i===0;
+      const materials=new Set();root.traverse(o=>{if(o.material){const m=o.material;materials.add(m);m.userData.baseOpacity=m.opacity;m.userData.baseTransparent=m.transparent}});
+      return {root,body,head,hairFlow,petals,wings,legs,arms,wand,spark,materials};
+    }
+    const models=[0,1,2].map(makeFairy);
+    let pw=0,ph=0,hidden=true;
+    function resize(w,h){
+      if(w===pw&&h===ph)return;pw=w;ph=h;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));renderer.setSize(w,h,false);camera.left=0;camera.right=w;camera.top=h;camera.bottom=0;camera.updateProjectionMatrix();
+    }
+    function update(m,f,t,i,casting,h){
+      if(!f||f.alpha<=.01){m.root.visible=false;return}
+      const sec=t/1000,phase=sec*2.95+i*2.37,breath=Math.sin(sec*1.45+i*2.7),stride=Math.sin(sec*1.7+i*1.45),drift=Math.sin(sec*1.06+i*3.1);
+      const cast=casting&&i===0,turn=cast?Math.cos(f.angle):f.turn,face=turn<0?-1:1,scale=f.size/40;
+      m.root.visible=true;m.root.position.set(f.x,h-f.y,0);m.root.scale.setScalar(scale);
+      m.body.rotation.set(.075*Math.sin(sec*.93+i),Math.PI*.48*turn,-(cast?Math.cos(f.angle)*.16:f.lean||0));
+      m.head.rotation.set(.08*drift,.10*Math.sin(sec*.85+i),.09*breath);m.hairFlow.rotation.set(.13*drift,.16*breath,.11*stride);
+      m.petals.forEach((v,j)=>{v.rotation.x=.055*Math.sin(sec*2.1+j*.82+i);v.rotation.z=.055*Math.sin(sec*1.6+j*.4)});
+      m.wings.forEach(({hinge,side,wm})=>{hinge.rotation.y=side*(.35+.46*Math.cos(phase+side*.22));hinge.rotation.z=side*(.055+.065*Math.sin(phase+.44));wm.emissiveIntensity=.30+.10*Math.sin(phase+side)});
+      const bend=4.5*stride,lift=4.2*Math.sin(sec*1.37+i*1.9),float=Math.sin(sec*1.1+i*3.2);
+      // Distinct poses, each with a separate hip-knee-ankle articulation.
+      if(i===0){
+        poseLimb(m.legs[0],V(-2,-5,-1),V(-5+lift*.3,-20+2*stride,-2.5),V(-10+lift*.5,-15+bend,-6),V(-.6,.18,-.3));
+        poseLimb(m.legs[1],V(2,-5,1),V(4+bend*.55,-24+lift*.5,2),V(-3+bend,-37+lift,2.5),V(-.45,-1,.1));
+      }else if(i===1){
+        poseLimb(m.legs[0],V(-2,-5,-1),V(-10+lift*.55,-16+float*3,-3),V(-18+float*2,-9+bend*.5,-5),V(-1,-.15,-.3));
+        poseLimb(m.legs[1],V(2,-5,1),V(10+bend*.6,-20+lift*.5,3),V(1+float*3,-24+lift,6),V(-.3,-.6,.35));
+      }else{
+        poseLimb(m.legs[0],V(-2,-5,-1),V(-11+lift*.5,-24+float*2,-3),V(-20+lift,-31+bend,-5),V(-.9,-.35,-.3));
+        poseLimb(m.legs[1],V(2,-5,1),V(10+bend*.7,-16+lift*.5,3),V(18+float*2,-11+bend*.65,5),V(.9,.2,.3));
+      }
+      poseArm(m.arms[0],V(-4,10,-1),V(-10,5+2*stride,-2),V(-16-2*stride,2+3*drift,1));
+      if(i===0){
+        const angle=cast?f.angle:Math.atan2(-.28+.17*breath,face),wx=Math.cos(angle),wy=Math.sin(angle);
+        const hand=V(wx*16,-wy*16,2),tip=V(wx*31,-wy*31,2);
+        // Screen-aligned wand end exactly matches the existing burst reach.
+        m.root.updateMatrixWorld(true);
+        const handBody=m.body.worldToLocal(m.root.localToWorld(hand.clone()));
+        poseArm(m.arms[1],V(4,10,1),V(handBody.x*.58,handBody.y*.62+5,handBody.z*.5+2),handBody);aim(m.wand,hand,tip);m.spark.position.copy(tip);m.spark.scale.setScalar(cast?1.35:.8);
+      }else poseArm(m.arms[1],V(4,10,1),V(10+3*stride,4+4*drift,2),V(16+2*breath,2+3*stride,5));
+      for(const mat of m.materials){const fade=f.alpha<.995;mat.opacity=mat.userData.baseOpacity*f.alpha;const transparent=mat.userData.baseTransparent||fade;if(mat.transparent!==transparent){mat.transparent=transparent;mat.needsUpdate=true}}
+    }
+    window.dandelionFairies3D={
+      hide(){if(hidden)return;hidden=true;canvas.style.display='none'},
+      render(flight,t,w,h,casting){
+        try{
+          if(!w||!h)return false;resize(w,h);for(let i=0;i<models.length;i++)update(models[i],flight[i],t,i,casting,h);
+          if(hidden){canvas.style.display='block';hidden=false;}
+          renderer.render(scene,camera);return true;
+        }catch(e){fallback();return false}
+      }
+    };
+    canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();fallback()},{once:true});
+    page.dataset.fairyRenderer='threejs';
+  }catch(e){fallback()}
+})();
+</script>
 </body>
 </html>
