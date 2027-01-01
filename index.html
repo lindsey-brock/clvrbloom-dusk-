@@ -195,10 +195,6 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     </div>
 
     <div class="pane onb" id="onb" aria-hidden="true" style="visibility:hidden" inert>
-        <button type="button" class="back catalogue-back" id="back">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8L10 13"/></svg>
-          Back
-        </button>
       <section class="onb-body gutter">
         <div class="spot-area" aria-hidden="true"><div id="spot"></div></div>
         <div class="catalogue-content">
@@ -926,7 +922,6 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     document.querySelectorAll('svg.bloom').forEach(svg=>{svg.setAttribute('viewBox','0 -1 40 44');svg.innerHTML=s;});
   })();
 
-  document.getElementById('back').addEventListener('click',goBack);
   document.getElementById('home-logo').addEventListener('click',e=>{ e.preventDefault(); goBack(); });
   // Catalogue links use the same fairy-touch transition.
   document.querySelectorAll('[data-catalogue]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); makeWish(); }));
