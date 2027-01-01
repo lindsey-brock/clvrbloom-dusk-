@@ -452,7 +452,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
   // One original, hand-drawn fairy silhouette. Wings, hair, limbs and
   // gestures are animated separately; all rendering stays on the 2D canvas.
-  const FAIRY_GATHER=650, FAIRY_APPROACH=3500;
+  const FAIRY_APPROACH=2850;
   const fairyRoutes=[], fairyDust=[];
   const smooth=u=>u*u*(3-2*u);
   const mix=(a,b,u)=>a+(b-a)*u;
@@ -645,75 +645,38 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     ctx.restore();
   }
-  // An ascending helix wraps around her body. Render front and rear strands
-  // separately so she appears inside the spiral, rather than under a sticker.
-  function drawSpell(f,t,q,front){
-    if(q<=0)return;const s=f.s,phase=t/1000*2.65,span=clamp(q*1.5,0,1),strength=smooth(clamp(q*3.1,0,1));
-    ctx.save();ctx.globalCompositeOperation=ADD;
-    // A widening coil climbs from below her feet, circles the waist and
-    // shoulders, and narrows above the wings into the night.
-    const coord=(u,noise=0,shift=0)=>{const a=u*Math.PI*5.45+phase+shift,r=s*(19+48*Math.sin(Math.PI*u)**.76);return {x:f.x+Math.cos(a)*r+noise,y:f.y+s*(96-218*u)+Math.sin(a)*s*15,z:Math.sin(a)}};
-    function ribbon(width,alpha,color,shift){
-      ctx.save();ctx.globalAlpha=alpha*strength*f.alpha;ctx.strokeStyle=color;ctx.lineWidth=width*s;ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.beginPath();let drawing=false;
-      for(let j=0;j<=250;j++){const u=j/250;if(u>span)break;const p=coord(u,0,shift);if((p.z>=0)!==front){drawing=false;continue;}if(!drawing){ctx.moveTo(p.x,p.y);drawing=true;}else ctx.lineTo(p.x,p.y);}
-      ctx.stroke();ctx.restore();
-    }
-    ribbon(11,front?.12:.07,'rgb(153,168,248)',0);
-    ribbon(5,front?.26:.13,'rgb(177,190,255)',0);
-    ribbon(1.7,front?.72:.37,'rgb(209,224,255)',0);
-    ribbon(.65,front?.39:.18,'rgb(224,225,255)',.14);
-    // Hundreds of tiny independent glints make the arc a strand of dust;
-    // irregular scatter, occasional starbursts and a soft loose second wisp.
-    for(let j=0;j<290;j++){
-      const u=j/289;if(u>span)break;const p=coord(u,(fairNoise(j+218)-.5)*3*s);if((p.z>=0)!==front)continue;
-      const a=strength*f.alpha*(front?1:.54)*(.25+.68*fairNoise(j+88))*(.45+.55*Math.sin(Math.PI*u));
-      ctx.globalAlpha=a;ctx.fillStyle='rgb('+((j%5===0)?violet:pale)+')';ctx.beginPath();ctx.arc(p.x,p.y,(.4+fairNoise(j+35)*1.0)*s,0,Math.PI*2);ctx.fill();
-      if(j%17===0){const r=(4+2*fairNoise(j+23))*s;ctx.drawImage(fairyGlow,p.x-r,p.y-r,2*r,2*r);if(j%34===0)ctx.drawImage(fairyStar,p.x-3*s,p.y-3*s,6*s,6*s);}
-    }
-    for(let j=0;j<230;j++){
-      const u=fairNoise(j+342);if(u>span)continue;const p=coord(u,(fairNoise(j+112)-.5)*27*s,(fairNoise(j+411)-.5)*.24);if((p.z>=0)!==front)continue;
-      const yy=p.y+(fairNoise(j+121)-.5)*19*s;
-      ctx.globalAlpha=strength*f.alpha*.57*(front?1:.57)*(.4+.6*Math.sin(t*.002+j)**2);
-      ctx.fillStyle='rgb('+pale+')';ctx.beginPath();ctx.arc(p.x,yy,(.31+fairNoise(j+8)*.48)*s,0,Math.PI*2);ctx.fill();
-    }
-    ctx.restore();
-  }
   function drawFairies(t,hx,hy,R){
     if(reduced){fairyDust.length=0;return;}
     drawFairyDust(t);
     if(sp(t)>.2||(wished&&!fairyCue))return;
-    let f=fairyIdle(t,hx,hy,R),spell=0;
+    let f=fairyIdle(t,hx,hy,R);
     if(fairyCue){
       const elapsed=t-fairyCue.start,from=fairyCue.from||f;
-      // Gathering magic before gliding. At the end of the flight the tip of
-      // her real drawn hand lands on the seed head, even as the stem sways.
-      const gather=smooth(clamp(elapsed/FAIRY_GATHER,0,1));
-      const q=clamp((elapsed-FAIRY_GATHER)/(FAIRY_APPROACH-FAIRY_GATHER),0,1),e=smooth(q);
+      // Start the glide immediately. Her hand meets the moving seed head.
+      const q=clamp(elapsed/FAIRY_APPROACH,0,1),e=smooth(q);
       const rot=mix(from.rot,.15,e),reach=mix(0,1,e),scale=mix(from.s,Math.max(from.s,fairySize(R)),e);
       const pose={x:0,y:0,s:scale,rot,reach},hand=handXY(pose);
       const tx=hx-R*.12-hand.x,ty=hy-R*.04-hand.y;
-      const ax=from.x,ay=from.y-5*from.s*Math.sin(Math.PI*gather),dx=tx-ax,u=1-e;
+      const ax=from.x,ay=from.y,dx=tx-ax,u=1-e;
       const p1x=W<860?Math.min(W-40,ax+W*.43):ax+.30*dx;
       const p2x=W<860?Math.min(W-48,tx+W*.27):tx-.23*dx;
       f={x:u**3*ax+3*u*u*e*p1x+3*u*e*e*p2x+e**3*tx,
         y:u**3*ay+3*u*u*e*(ay-R*.14)+3*u*e*e*(ty-R*.48)+e**3*ty,
         s:scale,rot,reach,fly:e,alpha:1};
-      spell=elapsed<FAIRY_GATHER?smooth(clamp(elapsed/FAIRY_GATHER,0,1)):Math.max(0,1-q*5);
       if(q===1&&!fairyCue.contact){fairyCue.contact=true;touchAt=t;fairyCue.touch=handXY(f);fairyCue.end={...f};burst(t);}
       if(fairyCue.contact){
         const z=clamp((t-touchAt)/1250,0,1),end=fairyCue.end;
-        f={...end,x:end.x-R*.40*smooth(z),y:end.y-R*.55*smooth(z),rot:end.rot-.12*z,reach:1-z,alpha:1-z,fly:1};spell=0;
+        f={...end,x:end.x-R*.40*smooth(z),y:end.y-R*.55*smooth(z),rot:end.rot-.12*z,reach:1-z,alpha:1-z,fly:1};
       }
     }
     const prev=fairyFlight[0],r=fairyRoutes[0]||(fairyRoutes[0]={emit:t});
     const hand=handXY(f);
-    if(prev&&fairyCue&&t-fairyCue.start>=FAIRY_GATHER&&(!fairyCue.contact||t===touchAt)){
+    if(prev&&fairyCue&&(!fairyCue.contact||t===touchAt)){
       emitFlightTrail(prev,f,t,r);
     }
     if(f.alpha>.03&&prev&&t-r.emit>45&&fairyDust.length<220){
       r.emit=t;const motion=Math.hypot(f.x-prev.x,f.y-prev.y);
-      if(motion>.25||spell>0){
+      if(motion>.25){
         const n=fairyCue?3:1;
         for(let j=0;j<n;j++)dustMote(f.x+f.s*(15+rnd(-14,28)),f.y+f.s*rnd(3,42),t,j,fairyCue?.8:.25);
         if(fairyCue&&!fairyCue.contact)dustMote(hand.x+rnd(-3,3),hand.y+rnd(-3,3),t,5,.9);
@@ -721,12 +684,12 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     fairyFlight[0]=f;
     if(f.alpha>.01){
-      drawSpell(f,t,spell,false);drawSilhouette(f,t);drawSpell(f,t,spell,true);
+      drawSilhouette(f,t);
       // A concentrated blue-white glow blooms inside her palm on command.
       const a=fairyCue?clamp((t-fairyCue.start)/700,0,1)*f.alpha:.30;
       ctx.save();ctx.globalCompositeOperation=ADD;
-      spr(fairyGlow,hand.x,hand.y,(12+spell*20)*f.s,a*.79);
-      spr(fairyStar,hand.x,hand.y,(8+spell*13)*f.s,a*.66);ctx.restore();ctx.globalAlpha=1;
+      spr(fairyGlow,hand.x,hand.y,12*f.s,a*.79);
+      spr(fairyStar,hand.x,hand.y,8*f.s,a*.66);ctx.restore();ctx.globalAlpha=1;
     }
     if(t-touchAt<500&&fairyCue?.touch){
       const u=clamp((t-touchAt)/500,0,1),p=fairyCue.touch;
