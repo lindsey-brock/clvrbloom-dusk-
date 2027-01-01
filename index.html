@@ -184,6 +184,72 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 </style>
 <link rel="stylesheet" href="covers-0.css"><link rel="stylesheet" href="covers-1.css"><link rel="stylesheet" href="covers-2.css"><link rel="stylesheet" href="covers-3.css">
 <style>html{color-scheme:dark}body{margin:0;background:#0A1756}[hidden]{display:none!important}</style>
+<style>
+/* Catalogue links and dedicated book pages */
+.book-card-link{display:flex;flex-direction:column;gap:14px;color:inherit;text-decoration:none;height:100%}
+.book-card-link .book-cover{transition:transform .28s ease,box-shadow .28s ease}
+.book-card-link:hover .book-cover,.book-card-link:focus-visible .book-cover{transform:translateY(-4px);box-shadow:0 12px 30px #0008,0 0 0 1px var(--ink)}
+.book-card-link:hover h3{color:var(--gold)}
+.book-page{max-width:1180px;width:100%;margin:0 auto;box-sizing:border-box;padding-block:28px 72px}
+.book-page-nav{margin:0 0 38px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;padding:0;flex-wrap:wrap}
+.book-page-nav a{color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid var(--rule);padding:5px 0}
+.book-page-nav a:hover{color:var(--gold)}
+.book-page-layout{display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,76px);align-items:start}
+#book-detail-cover{max-width:410px;width:100%;margin:0 auto}
+#book-detail-cover .book-cover{width:100%;box-shadow:0 18px 45px #0007}
+#book-detail-cover .cover-title{font-size:clamp(24px,10.8cqi,46px)}
+#book-detail-cover .cover-title.long{font-size:clamp(21px,8.35cqi,37px)}
+#book-detail-cover .cover-author{font-size:clamp(10px,4.7cqi,17px)}
+.book-page h2{color:var(--ink);font:400 clamp(38px,5vw,70px)/.99 var(--display);letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.book-page h2:focus{outline:none}
+.book-page-copy{min-width:0}
+.book-collection,.book-format{font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin:0 0 15px}
+.book-byline{font-size:20px;margin:0 0 16px;color:var(--ink-soft)}
+.book-page-copy h3{font:400 clamp(25px,3vw,34px)/1.1 var(--display);margin:28px 0 12px}
+.book-synopsis p{font-size:17px;font-weight:300;line-height:1.55;color:var(--ink-soft);margin:0 0 16px;max-width:65ch}
+.purchase-block{padding:18px 0 21px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:24px}
+.book-status{color:var(--ink);font-size:15px;margin:0 0 12px}
+.purchase-block .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.purchase-block .btn[disabled]{opacity:.75;cursor:default}
+.cart-notice{margin:10px 0;color:var(--ink);font-size:15px;min-height:0}
+.cart-notice:empty{display:none}
+.cart-disclaimer,.cart-summary{color:var(--ink-soft);font-size:15px;line-height:1.5;margin:12px 0 0;max-width:65ch}
+.cart-list{list-style:none;padding:0;margin:30px 0}
+.cart-item{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:18px;align-items:center;border-bottom:1px solid var(--rule);padding:18px 0}
+.cart-item .cover-type{display:none}
+.cart-item h3{font:400 25px/1.1 var(--display);margin:0 0 8px}
+.cart-item a{color:var(--ink);text-decoration:none}
+.cart-item a:hover{color:var(--gold)}
+.cart-item .cart-remove{border:1px solid var(--rule);background:var(--btn-bg);color:var(--ink);font:inherit;padding:9px 14px;cursor:pointer}
+.cart-item .cart-remove:hover{border-color:var(--gold);color:var(--gold)}
+.cart-item p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:700px){.book-page-layout{grid-template-columns:1fr;gap:28px}.book-page{padding-block:20px 52px}.book-page-nav{margin-bottom:24px}#book-detail-cover{max-width:290px}.cart-item{grid-template-columns:56px minmax(0,1fr) auto;gap:10px}.cart-item h3{font-size:20px}.cart-item .cart-remove{padding:8px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.book-card-link .book-cover{transition:none}}
+</style>
+
+<style>
+/* Stable header with account and shopping cart; thematic catalogue tabs. */
+.site-header .links{gap:8px clamp(15px,2.4vw,36px)}
+.site-header .links .account-link{padding:10px 20px;white-space:nowrap}
+.site-header .links .header-cart{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 0;white-space:nowrap}
+.site-header .cart-icon{position:static;width:25px;height:25px;flex:none}
+.collection-tabs{justify-content:center;align-items:stretch;gap:8px 18px;margin:0 auto 34px;border-bottom:1px solid var(--rule);padding:0 0 2px}
+.collection-tab{font:500 15px/1.3 var(--body);color:var(--ink-soft);background:transparent;border:0;border-bottom:2px solid transparent;padding:12px 10px 10px;cursor:pointer;min-height:44px;white-space:nowrap}
+.collection-tab:hover{color:var(--ink)}
+.collection-tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold)}
+#collection-panel[data-filter]:not([data-filter="all"]) .collection{padding-top:0;border-top:0}
+#collection-panel .collection:first-child{padding-top:0;border-top:0}
+.account-panel{width:100%;max-width:480px;margin:24px auto;text-align:left;background:rgba(10,23,86,.44);border:1px solid var(--rule);padding:clamp(22px,4vw,46px);box-sizing:border-box}
+.account-lede{font-size:18px;line-height:1.55;color:var(--ink-soft);margin:0 0 28px}
+#account-form{display:grid;gap:12px}#account-form label{font-size:15px;color:var(--ink)}
+#account-form input{font:inherit;min-height:48px;box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid var(--rule);background:var(--btn-bg);color:var(--ink);border-radius:0}
+#account-form input::placeholder{color:var(--muted)}
+#account-form .btn{width:100%;margin-top:5px}
+#account-signedin .btn{display:inline-block;margin:20px 0;text-decoration:none}
+.account-signout{display:block;color:var(--ink);cursor:pointer;background:transparent;border:0;padding:0;font:inherit;text-decoration:underline}
+@media(max-width:859px){.site-header .links{width:100%;justify-content:flex-start;gap:8px clamp(12px,3vw,26px)}}
+@media(max-width:520px){.site-header nav{gap:12px;padding-block:14px 12px}.site-header .links{gap:7px 12px;font-size:14px;flex-wrap:wrap}.site-header .links a:not(.cta){display:inline-flex;align-items:center}.site-header .links .account-link{padding:7px 13px}.site-header .links .header-cart{min-height:38px}.site-header .cart-icon{width:21px;height:21px}.collection-tabs{gap:3px 8px;justify-content:flex-start;margin-bottom:26px}.collection-tab{font-size:14px;padding:8px 5px}}
+</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -196,7 +262,8 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
           <a href="#catalogue-title" data-catalogue>Books</a>
           <a href="#">About</a>
           <a href="#">Approach</a>
-          <a class="cta" href="#catalogue-title" data-catalogue>Discover our books →</a>
+          <a class="cta account-link" href="#account" data-open-account><span id="header-account-label">Sign in</span></a>
+          <a class="header-cart" href="#preorder-cart" data-open-cart aria-label="Pre-order cart, 0 items"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="10" cy="20" r="1.1"/><circle cx="19" cy="20" r="1.1"/></svg><span data-cart-count>(0)</span></a>
         </div>
       </nav>
   </header>
@@ -217,56 +284,109 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
       <section class="onb-body gutter">
         <div class="spot-area" aria-hidden="true"><div id="spot"></div></div>
         <div class="catalogue-content">
-          <h2 tabindex="-1" id="catalogue-title">The classics collection</h2>
-          <p class="collection-intro">Coming soon: timeless tales of adventure, courage, and wonder, rediscovered for a new generation of readers.</p>
-          <p class="concept-note">Forthcoming titles · Illustrated cover concepts</p>
-          <nav class="collection-menu" aria-label="Browse collections">
-            <a href="#catalogue-title" data-collection-target>Classics</a>
-            <a href="#collection-1" data-collection-target>Fantasy &amp; magic</a>
-            <a href="#collection-2" data-collection-target>Feelings &amp; growing</a>
-            <a href="#collection-3" data-collection-target>Imagination &amp; wonder</a>
-          </nav>
-          <section class="collection" aria-labelledby="catalogue-title">
+          <div class="collection-menu collection-tabs" role="tablist" aria-label="Browse collections">
+            <button type="button" class="collection-tab" id="tab-all" role="tab" aria-selected="true" aria-controls="collection-panel" data-filter="all">All books</button>
+            <button type="button" class="collection-tab" id="tab-classics" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-panel" data-filter="classics">Classics</button>
+            <button type="button" class="collection-tab" id="tab-fantasy" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-panel" data-filter="fantasy">Fantasy &amp; magic</button>
+            <button type="button" class="collection-tab" id="tab-feelings" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-panel" data-filter="feelings">Feelings &amp; growing</button>
+            <button type="button" class="collection-tab" id="tab-imagination" role="tab" aria-selected="false" tabindex="-1" aria-controls="collection-panel" data-filter="imagination">Imagination &amp; wonder</button>
+          </div>
+          <div id="collection-panel" role="tabpanel" aria-labelledby="tab-all">
+          <section class="collection" data-collection="classics" aria-labelledby="catalogue-title">
+            <h2 tabindex="-1" id="catalogue-title">The classics collection</h2>
+            <p class="collection-intro">Coming soon: timeless tales of adventure, courage, and wonder, rediscovered for a new generation of readers.</p>
+            <p class="concept-note">Forthcoming titles · Illustrated cover concepts</p>
             <ul class="catalogue-grid" aria-label="The classics collection">
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-00"></div><div class="cover-type"><span class="cover-title long">The Peter Rabbit Collection</span><span class="cover-author">Beatrix Potter</span></div></div><div class="book-meta"><h3>The Peter Rabbit Collection</h3><p class="author">Beatrix Potter</p><span class="format">Picture book series</span></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-01"></div><div class="cover-type"><span class="cover-title long">Alice’s Adventures in Wonderland</span><span class="cover-author">Lewis Carroll</span></div></div><div class="book-meta"><h3>Alice’s Adventures in Wonderland</h3><p class="author">Lewis Carroll</p><span class="format">Picture book edition</span></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-02"></div><div class="cover-type"><span class="cover-title long">The Adventures of Pinocchio</span><span class="cover-author">Carlo Collodi</span></div></div><div class="book-meta"><h3>The Adventures of Pinocchio</h3><p class="author">Carlo Collodi</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-03"></div><div class="cover-type"><span class="cover-title long">The Wonderful Wizard of Oz</span><span class="cover-author">L. Frank Baum</span></div></div><div class="book-meta"><h3>The Wonderful Wizard of Oz</h3><p class="author">L. Frank Baum</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-04"></div><div class="cover-type"><span class="cover-title">Peter Pan</span><span class="cover-author">J. M. Barrie</span></div></div><div class="book-meta"><h3>Peter Pan</h3><p class="author">J. M. Barrie</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-05"></div><div class="cover-type"><span class="cover-title">Treasure Island</span><span class="cover-author">Robert Louis Stevenson</span></div></div><div class="book-meta"><h3>Treasure Island</h3><p class="author">Robert Louis Stevenson</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-06"></div><div class="cover-type"><span class="cover-title">A Little Princess</span><span class="cover-author">Frances Hodgson Burnett</span></div></div><div class="book-meta"><h3>A Little Princess</h3><p class="author">Frances Hodgson Burnett</p></div></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="peter-rabbit" href="#book-peter-rabbit"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-00"></div><div class="cover-type"><span class="cover-title long">The Peter Rabbit Collection</span><span class="cover-author">Beatrix Potter</span></div></div><div class="book-meta"><h3>The Peter Rabbit Collection</h3><p class="author">Beatrix Potter</p><span class="format">Picture book series</span></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="alice-in-wonderland" href="#book-alice-in-wonderland"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-01"></div><div class="cover-type"><span class="cover-title long">Alice’s Adventures in Wonderland</span><span class="cover-author">Lewis Carroll</span></div></div><div class="book-meta"><h3>Alice’s Adventures in Wonderland</h3><p class="author">Lewis Carroll</p><span class="format">Picture book edition</span></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="pinocchio" href="#book-pinocchio"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-02"></div><div class="cover-type"><span class="cover-title long">The Adventures of Pinocchio</span><span class="cover-author">Carlo Collodi</span></div></div><div class="book-meta"><h3>The Adventures of Pinocchio</h3><p class="author">Carlo Collodi</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="wizard-of-oz" href="#book-wizard-of-oz"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-03"></div><div class="cover-type"><span class="cover-title long">The Wonderful Wizard of Oz</span><span class="cover-author">L. Frank Baum</span></div></div><div class="book-meta"><h3>The Wonderful Wizard of Oz</h3><p class="author">L. Frank Baum</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="peter-pan" href="#book-peter-pan"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-04"></div><div class="cover-type"><span class="cover-title">Peter Pan</span><span class="cover-author">J. M. Barrie</span></div></div><div class="book-meta"><h3>Peter Pan</h3><p class="author">J. M. Barrie</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="treasure-island" href="#book-treasure-island"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-05"></div><div class="cover-type"><span class="cover-title">Treasure Island</span><span class="cover-author">Robert Louis Stevenson</span></div></div><div class="book-meta"><h3>Treasure Island</h3><p class="author">Robert Louis Stevenson</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="a-little-princess" href="#book-a-little-princess"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-06"></div><div class="cover-type"><span class="cover-title">A Little Princess</span><span class="cover-author">Frances Hodgson Burnett</span></div></div><div class="book-meta"><h3>A Little Princess</h3><p class="author">Frances Hodgson Burnett</p></div></a></li>
             </ul>
           </section>
-          <section class="collection" aria-labelledby="collection-1">
+          <section class="collection" data-collection="fantasy" aria-labelledby="collection-1">
             <h2 class="collection-heading" id="collection-1">Fantasy &amp; magic</h2>
             <p class="collection-intro">Enchanted worlds for little adventurers and curious hearts.</p>
             <p class="concept-note">Original story concepts in development</p>
             <ul class="catalogue-grid original-grid" aria-label="Fantasy &amp; magic">
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-07"></div><div class="cover-type"><span class="cover-title">The Lantern Fox</span></div></div><div class="book-meta"><h3>The Lantern Fox</h3><p class="synopsis">A fox lights a secret path through a forest where lost wishes come to life.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-08"></div><div class="cover-type"><span class="cover-title long">The Girl Who Caught a Star</span></div></div><div class="book-meta"><h3>The Girl Who Caught a Star</h3><p class="synopsis">A girl discovers that the smallest star can light an extraordinary journey.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-09"></div><div class="cover-type"><span class="cover-title long">The Dragon Beneath the Roots</span></div></div><div class="book-meta"><h3>The Dragon Beneath the Roots</h3><p class="synopsis">A tiny dragon guards a hidden kingdom beneath an ancient tree.</p></div></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="lantern-fox" href="#book-lantern-fox"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-07"></div><div class="cover-type"><span class="cover-title">The Lantern Fox</span></div></div><div class="book-meta"><h3>The Lantern Fox</h3><p class="synopsis">A fox lights a secret path through a forest where lost wishes come to life.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="girl-who-caught-a-star" href="#book-girl-who-caught-a-star"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-08"></div><div class="cover-type"><span class="cover-title long">The Girl Who Caught a Star</span></div></div><div class="book-meta"><h3>The Girl Who Caught a Star</h3><p class="synopsis">A girl discovers that the smallest star can light an extraordinary journey.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="dragon-beneath-the-roots" href="#book-dragon-beneath-the-roots"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-09"></div><div class="cover-type"><span class="cover-title long">The Dragon Beneath the Roots</span></div></div><div class="book-meta"><h3>The Dragon Beneath the Roots</h3><p class="synopsis">A tiny dragon guards a hidden kingdom beneath an ancient tree.</p></div></a></li>
             </ul>
           </section>
-          <section class="collection" aria-labelledby="collection-2">
+          <section class="collection" data-collection="feelings" aria-labelledby="collection-2">
             <h2 class="collection-heading" id="collection-2">Feelings &amp; growing</h2>
             <p class="collection-intro">Gentle stories about the big feelings that make us human.</p>
             <p class="concept-note">Original story concepts in development</p>
             <ul class="catalogue-grid original-grid" aria-label="Feelings &amp; growing">
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-10"></div><div class="cover-type"><span class="cover-title long">The Cloud That Followed Me</span></div></div><div class="book-meta"><h3>The Cloud That Followed Me</h3><p class="synopsis">A child learns that even the rainiest feelings can help something beautiful grow.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-11"></div><div class="cover-type"><span class="cover-title">The Thread Between Us</span></div></div><div class="book-meta"><h3>The Thread Between Us</h3><p class="synopsis">Two friends discover that love can stretch across distance without breaking.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-12"></div><div class="cover-type"><span class="cover-title long">A Little Lantern of Courage</span></div></div><div class="book-meta"><h3>A Little Lantern of Courage</h3><p class="synopsis">A little bear finds the courage to take one small step into the unknown.</p></div></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="cloud-that-followed-me" href="#book-cloud-that-followed-me"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-10"></div><div class="cover-type"><span class="cover-title long">The Cloud That Followed Me</span></div></div><div class="book-meta"><h3>The Cloud That Followed Me</h3><p class="synopsis">A child learns that even the rainiest feelings can help something beautiful grow.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="thread-between-us" href="#book-thread-between-us"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-11"></div><div class="cover-type"><span class="cover-title">The Thread Between Us</span></div></div><div class="book-meta"><h3>The Thread Between Us</h3><p class="synopsis">Two friends discover that love can stretch across distance without breaking.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="little-lantern-of-courage" href="#book-little-lantern-of-courage"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-12"></div><div class="cover-type"><span class="cover-title long">A Little Lantern of Courage</span></div></div><div class="book-meta"><h3>A Little Lantern of Courage</h3><p class="synopsis">A little bear finds the courage to take one small step into the unknown.</p></div></a></li>
             </ul>
           </section>
-          <section class="collection" aria-labelledby="collection-3">
+          <section class="collection" data-collection="imagination" aria-labelledby="collection-3">
             <h2 class="collection-heading" id="collection-3">Imagination &amp; wonder</h2>
-            <p class="collection-intro">Stories that celebrate the extraordinary worlds children carry within them.</p>
+            <p class="collection-intro">Imaginative adventures rooted in real science and the wonders of everyday life.</p>
             <p class="concept-note">Original story concepts in development</p>
             <ul class="catalogue-grid original-grid" aria-label="Imagination &amp; wonder">
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-13"></div><div class="cover-type"><span class="cover-title long">The Suitcase Full of Stars</span></div></div><div class="book-meta"><h3>The Suitcase Full of Stars</h3><p class="synopsis">An old suitcase opens onto an entire universe waiting to be explored.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-14"></div><div class="cover-type"><span class="cover-title long">The Whale I Drew in the Sky</span></div></div><div class="book-meta"><h3>The Whale I Drew in the Sky</h3><p class="synopsis">A pencil drawing becomes a friend who sails above the rooftops.</p></div></li>
-            <li class="catalogue-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-15"></div><div class="cover-type"><span class="cover-title">The Garden Inside a Book</span></div></div><div class="book-meta"><h3>The Garden Inside a Book</h3><p class="synopsis">A book opens into a garden of tiny worlds, each with a story of its own.</p></div></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="suitcase-full-of-stars" href="#book-suitcase-full-of-stars"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-13"></div><div class="cover-type"><span class="cover-title long">The Suitcase Full of Stars</span></div></div><div class="book-meta"><h3>The Suitcase Full of Stars</h3><span class="format">Astronomy &amp; space</span><p class="synopsis">A star-filled suitcase takes a curious child on a journey through space, from our own solar system to distant galaxies, discovering what stars are made of and why they shine.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="whale-i-drew-in-the-sky" href="#book-whale-i-drew-in-the-sky"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-14"></div><div class="cover-type"><span class="cover-title long">The Whale I Drew in the Sky</span></div></div><div class="book-meta"><h3>The Whale I Drew in the Sky</h3><span class="format">Ocean life &amp; conservation</span><p class="synopsis">A child imagines a whale swimming through the sky, then discovers how real whales breathe, communicate and travel across the oceans, and why their habitats matter.</p></div></a></li>
+            <li class="catalogue-book"><a class="book-card-link" data-book="garden-inside-a-book" href="#book-garden-inside-a-book"><div class="book-cover" aria-hidden="true"><div class="cover-art cover-art-15"></div><div class="cover-type"><span class="cover-title">The Garden Inside a Book</span></div></div><div class="book-meta"><h3>The Garden Inside a Book</h3><span class="format">Plants &amp; ecosystems</span><p class="synopsis">A tiny garden springs from the pages of a book, inviting a child to explore how seeds grow, how pollinators help plants reproduce, and how living things depend on one another.</p></div></a></li>
             </ul>
           </section>
+          </div>
+        </div>
+      </section>
+      <section id="book-detail" class="book-page gutter" hidden aria-labelledby="book-detail-title">
+        <nav class="book-page-nav" aria-label="Book navigation"><a href="#catalogue-title" data-browse-books>All books</a></nav>
+        <div class="book-page-layout">
+          <div id="book-detail-cover"></div>
+          <div class="book-page-copy">
+            <p class="book-collection" id="book-detail-collection"></p>
+            <h2 tabindex="-1" id="book-detail-title"></h2>
+            <p class="book-byline" id="book-detail-author" hidden></p>
+            <p id="book-detail-format" class="book-format"></p>
+            <div class="purchase-block">
+              <p class="book-status">Forthcoming · Cover concept</p>
+              <button type="button" class="btn" id="add-preorder">Add to pre-order cart</button>
+              <p class="cart-notice" id="book-cart-notice" role="status" aria-live="polite"></p>
+              <p class="cart-disclaimer">Pre-order preview only. Release dates and prices are not yet confirmed. No payment or order is taken.</p>
+            </div>
+            <h3>About the book</h3>
+            <div id="book-detail-synopsis" class="book-synopsis"></div>
+          </div>
+        </div>
+      </section>
+      <section id="preorder-cart" class="book-page gutter" hidden aria-labelledby="cart-title">
+        <nav class="book-page-nav" aria-label="Cart navigation"><a href="#catalogue-title" data-browse-books>All books</a></nav>
+        <h2 id="cart-title" tabindex="-1">Your pre-order cart</h2>
+        <p class="cart-summary">Save forthcoming books here while you explore the catalogue. This preview does not submit orders or collect payment.</p>
+        <ul class="cart-list" id="cart-list"></ul>
+        <p class="cart-notice" id="cart-status" role="status" aria-live="polite"></p>
+        <a class="link" href="#catalogue-title" data-browse-books>Continue browsing</a>
+      </section>
+      <section id="account-page" class="book-page gutter" hidden aria-labelledby="account-title">
+        <nav class="book-page-nav" aria-label="Account navigation"><a href="#catalogue-title" data-browse-books>All books</a></nav>
+        <div class="account-panel">
+          <div id="account-signin">
+            <h2 id="account-title" tabindex="-1">Welcome back.</h2>
+            <p class="account-lede">Sign in to your Dandelion Seed Press account.</p>
+            <form id="account-form">
+              <label for="account-email">Email address</label>
+              <input id="account-email" type="email" placeholder="reader@example.com" autocomplete="off" required>
+              <button class="btn" type="submit">Continue in preview</button>
+              <p class="cart-disclaimer">Demo only: use a sample email. No account is created, no email is sent, and no credentials are collected.</p>
+            </form>
+          </div>
+          <div id="account-signedin" hidden>
+            <h2 id="account-welcome" tabindex="-1">Your account</h2>
+            <p class="account-lede" id="account-email-display"></p>
+            <p class="cart-disclaimer">This is a local preview account, not a verified sign-in.</p>
+            <a class="btn" href="#preorder-cart" data-open-cart>View pre-order cart</a>
+            <button type="button" class="link account-signout" id="account-signout">Sign out</button>
+          </div>
         </div>
       </section>
     </div>
@@ -427,7 +547,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     if(reduced) burst(t);
     const delay=reduced?0:FAIRY_APPROACH+1300;
     setTimeout(()=>{ if(!wished) burst(tNow()); slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; },delay);
-    setTimeout(()=>{ show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){} },delay+DUR+60);
+    setTimeout(()=>{ show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){}; page.dispatchEvent?.(new Event('catalogue-ready')); },delay+DUR+60);
   }
   function goBack(){
     if(busy||slideTo!==1) return; busy=true; show(heroPane,true);
@@ -903,7 +1023,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
         let nx=a1*a1*a1*P0[0]+3*a1*a1*ge*P1[0]+3*a1*ge*ge*P2[0]+ge*ge*ge*T[0];
         let ny=a1*a1*a1*P0[1]+3*a1*a1*ge*P1[1]+3*a1*ge*ge*P2[1]+ge*ge*ge*T[1];
         const wob=Math.sin(Math.PI*gu); nx+=Math.sin(t/620+f.ph)*14*wob; ny+=Math.cos(t/540)*10*wob;
-        if(gu>=1){ nx=T[0]+Math.sin(t/1500)*7; ny=T[1]+Math.sin(t/1150)*9; f.rate=onbPane.scrollTop>70?0:10; }
+        if(gu>=1){ nx=T[0]+Math.sin(t/1500)*7; ny=T[1]+Math.sin(t/1150)*9; f.rate=onbPane.scrollTop>70 || onbPane.dataset?.view ? 0:10; }
         f.vx=(nx-f.x)/dt; f.vy=(ny-f.y)/dt; f.x=nx; f.y=ny; f.sc=1-.25*ge;
       } else {
         const kf=f.life?kb:kk;
@@ -942,10 +1062,10 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     ctx.strokeStyle='rgba(240,244,255,.34)'; ctx.lineWidth=.6; ctx.stroke();
     if(TH.seedDark){ ctx.beginPath(); for(const f of free) if(!f.guide && !onSun(f)) freePath(f); ctx.strokeStyle=`rgba(${TH.seedDark},.42)`; ctx.lineWidth=.6; ctx.stroke(); }
     let guide=null; for(const f of free) if(f.guide) guide=f;
-    if(guide && onbPane.scrollTop<=70){ ctx.beginPath(); freePath(guide); ctx.strokeStyle=TH.seedDark&&!onSun(guide)?`rgba(${TH.seedDark},.7)`:'rgba(240,244,255,.62)'; ctx.lineWidth=.8; ctx.stroke(); }
+    if(guide && onbPane.scrollTop<=70 && !onbPane.dataset?.view){ ctx.beginPath(); freePath(guide); ctx.strokeStyle=TH.seedDark&&!onSun(guide)?`rgba(${TH.seedDark},.7)`:'rgba(240,244,255,.62)'; ctx.lineWidth=.8; ctx.stroke(); }
     ctx.globalCompositeOperation=ADD;
     for(const f of free){
-      if(!f.lit || (f.guide && onbPane.scrollTop>70)) continue;
+      if(!f.lit || (f.guide && (onbPane.scrollTop>70 || onbPane.dataset?.view))) continue;
       const tw=.6+.4*Math.sin(t/180+f.ph), big=f.guide?1.5:1;
       spr(STAR[f.col],f.tx,f.ty,R*(.09+.04*tw)*big*f.sc,f.fade*.9);
       spr(GLOW[f.col],f.tx,f.ty,R*.07*big*f.sc,f.fade);
@@ -996,5 +1116,106 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 })();
 </script>
 
+<script>
+(function(){
+ const details=[["peter-rabbit", "Picture book series", ["Step into Beatrix Potter’s countryside, where a little rabbit in a blue jacket cannot resist the temptations of Mr. McGregor’s garden. Peter’s mischief, narrow escapes and return to the safety of home introduce a world of determined animals, cosy burrows and everyday adventures.", "The collection brings together selected tales from Potter’s beloved animal stories, celebrating curiosity, independence and the small lessons that can be found close to home."]], ["alice-in-wonderland", "Picture book edition", ["When Alice follows a white rabbit down a rabbit hole, she lands in a world where nothing behaves quite as expected. A curious tea party, a mysterious smiling cat and a queen with peculiar rules turn an ordinary afternoon into an extraordinary adventure.", "This planned illustrated picture-book adaptation introduces young readers to Lewis Carroll’s playful logic, surprising characters and joyful nonsense, inviting them to question the familiar and delight in the unexpected."]], ["pinocchio", "Planned classic reprint", ["Geppetto carves a wooden puppet that springs to life, but Pinocchio soon finds that the world outside his workshop is full of temptations, strange companions and unexpected dangers. His longing to become a real boy leads him through a series of adventures that test his judgment and courage.", "Carlo Collodi’s tale follows a mischievous child learning the value of honesty, responsibility and love, while discovering what it means to care for someone beyond himself."]], ["wizard-of-oz", "Planned classic reprint", ["A cyclone carries Dorothy and her little dog Toto from Kansas into the strange and colourful Land of Oz. Following the yellow brick road to the Emerald City, she meets a scarecrow searching for a brain, a tin woodman longing for a heart and a lion who believes he has no courage.", "Together they face unexpected challenges in their search for the Wizard. L. Frank Baum’s adventure celebrates companionship, resourcefulness and the discovery that the qualities we seek may already be within us."]], ["peter-pan", "Planned classic reprint", ["Peter Pan arrives at the Darling children’s window and carries Wendy, John and Michael away to Neverland, an island of flying children, fairies, pirates and extraordinary adventures. There they encounter the Lost Boys and the formidable Captain Hook.", "J. M. Barrie’s story explores the enchantment and uncertainty of childhood, the pull of home and the tension between the freedom of make-believe and the changes that come with growing up."]], ["treasure-island", "Planned classic reprint", ["When young Jim Hawkins discovers a mysterious treasure map, he sets sail on an expedition that soon becomes far more dangerous than anyone expected. On board the Hispaniola he encounters the charming and unpredictable Long John Silver, whose intentions are not quite what they seem.", "Robert Louis Stevenson’s seafaring adventure is a tale of hidden treasure, shifting loyalties and hard-won courage, inviting readers to consider who deserves their trust and what it means to act bravely."]], ["a-little-princess", "Planned classic reprint", ["Sara Crewe arrives at a London boarding school with a vivid imagination and a comfortable life. When her circumstances suddenly change, she is forced to exchange beautiful rooms and fine clothes for hard work and a lonely attic.", "Yet Sara refuses to let hardship extinguish her kindness or dignity. Frances Hodgson Burnett’s story celebrates the imaginative resilience that helps us endure difficult times, and the generosity that can transform the lives of others."]], ["lantern-fox", "Original picture-book concept", ["In a forest where forgotten wishes lie hidden beneath leaves, a small fox carries a lantern that glows whenever someone hopes for something they cannot put into words. One evening, a mysterious trail leads the fox to an abandoned clearing where the wishes have begun to disappear.", "With the help of creatures who have almost stopped believing in magic, the fox must find the source of the darkness and discover that a wish can become a little brighter when it is shared."]], ["girl-who-caught-a-star", "Original picture-book concept", ["On a night when the stars are unusually quiet, a girl discovers a tiny fallen star tangled in the branches of an enchanted tree. It cannot shine until it returns to the sky, but the path to its home is hidden behind moonlit gardens and sleeping mountains.", "Together they follow mysterious signs through an impossible landscape, meeting guardians who teach them how small acts of kindness can illuminate even the darkest places."]], ["dragon-beneath-the-roots", "Original picture-book concept", ["At the foot of an ancient tree, an inquisitive child finds a door no bigger than a leaf. Beneath the roots lies a forgotten kingdom of miniature towers, moss-covered bridges and a tiny dragon entrusted with protecting its sleeping magic.", "When the kingdom’s light begins to fade, the reluctant dragon must learn to accept help from an unexpected visitor. A whimsical tale of loyalty, wonder and unlikely friendship."]], ["cloud-that-followed-me", "Original picture-book concept", ["One morning a child wakes up with a little grey cloud following everywhere. It drizzles during playtime, hovers over the dinner table and refuses to disappear, no matter how hard the child tries to smile.", "With gentle support, the child begins to notice what the cloud is trying to say, names difficult feelings and learns to make room for sadness without being defined by it. The story opens conversations about emotional acceptance and asking for help."]], ["thread-between-us", "Original picture-book concept", ["When two inseparable friends discover that one of them must move away, they imagine a delicate golden thread running between their homes. At first, the distance feels impossibly large, and there are days when the thread seems almost invisible.", "They discover small ways to stay connected: letters, shared memories and new stories to tell. The thread becomes a metaphor for how attachment can endure change, while leaving room for new friendships and experiences."]], ["little-lantern-of-courage", "Original picture-book concept", ["A small bear longs to explore beyond the familiar edge of the woods, but every unknown sound and shadow feels too big. A trusted friend offers a little lantern, not to banish fear, but to light just the next step.", "The bear learns to pause, ask for support and choose small challenges at a comfortable pace. The story shows children that courage does not require the absence of fear, and that trying again can be enough."]], ["suitcase-full-of-stars", "Astronomy & space", ["An old suitcase opens onto a night sky, carrying a curious child on an imagined journey from Earth and its Moon to our neighbouring planets, the Sun and distant galaxies. Each stop becomes a question about the real universe: what is a star, why does it shine, and how far does its light travel?", "The adventure combines wonder with age-appropriate astronomy, introducing the solar system, stars, galaxies and the immense scale of space. A proposed discovery section would invite children to observe the night sky and compare planets with stars."]], ["whale-i-drew-in-the-sky", "Ocean life & conservation", ["A child sketches a whale drifting above the rooftops and imagines travelling beside it. Looking for the real animal behind the drawing, the child discovers that whales live in oceans, breathe air at the surface and communicate through sounds that can travel underwater.", "The journey introduces marine mammals, migration, ocean habitats and the ways people can help protect them. A proposed discovery section would explore real whale behaviours and help young readers understand why healthy oceans matter."]], ["garden-inside-a-book", "Plants & ecosystems", ["A child opens a book to find a miniature garden growing between its pages. Following a tiny seed through its first roots, shoots and flowers, the child discovers how water, sunlight, soil and air help plants grow, and meets the pollinators that visit their flowers.", "The story connects an imagined garden to real plant life cycles and the interdependence of living things. A proposed discovery section would invite children to observe a seed germinating and look for the relationships between plants, insects and their surroundings."]]];
+ const pane=document.getElementById('onb'), shelf=pane.querySelector('.onb-body'), detail=document.getElementById('book-detail'), cartPage=document.getElementById('preorder-cart'), accountPage=document.getElementById('account-page');
+ const cards=[...document.querySelectorAll('.book-card-link')];
+ const books=new Map(cards.map((card,i)=>{
+   const [slug,format,synopsis]=details[i];
+   return [slug,{slug,format,synopsis,card,title:card.querySelector('h3').textContent,author:card.querySelector('.author')?.textContent||'',collection:card.closest('ul').getAttribute('aria-label'),cover:card.querySelector('.book-cover')}];
+ }));
+ const key='dandelion-preorder-preview-v1';
+ let cart=new Set(), active=null, shelfScroll=0, pending=null, filter='all', email='';
+ try{email=sessionStorage.getItem('dandelion-demo-email')||'';}catch(e){}
+ try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))cart=new Set(saved.filter(id=>books.has(id)));}catch(e){}
+ const el=id=>document.getElementById(id);
+ function refreshCartCount(){document.querySelectorAll('[data-cart-count]').forEach(n=>n.textContent='('+cart.size+')');document.querySelector('.header-cart').setAttribute('aria-label','Pre-order cart, '+cart.size+' items');}
+ function saveCart(){try{localStorage.setItem(key,JSON.stringify([...cart]));}catch(e){}refreshCartCount();}
+ function route(hash,replace=false){if(location.hash===hash)return;history[replace?'replaceState':'pushState'](null,'',hash||location.pathname+location.search);}
+ function show(view){
+   const wasShelf=!shelf.hidden;
+   if(wasShelf&&view!=='shelf')shelfScroll=pane.scrollTop;
+   shelf.hidden=view!=='shelf';detail.hidden=view!=='book';cartPage.hidden=view!=='cart';accountPage.hidden=view!=='account';
+   if(view==='shelf'){delete pane.dataset.view;pane.scrollTop=shelfScroll;}
+   else{pane.dataset.view=view;pane.scrollTop=0;}
+ }
+ function coverCopy(book){const c=book.cover.cloneNode(true);c.setAttribute('aria-hidden','true');return c;}
+ function bookButton(){
+   const added=cart.has(active);
+   el('add-preorder').disabled=added;
+   el('add-preorder').textContent=added?'Added to pre-order cart':'Add to pre-order cart';
+ }
+ function showBook(id,updateURL=true){
+   const b=books.get(id);if(!b)return;
+   active=id;show('book');el('book-detail-cover').replaceChildren(coverCopy(b));
+   el('book-detail-collection').textContent=b.collection;
+   el('book-detail-title').textContent=b.title;
+   el('book-detail-author').textContent=b.author?'By '+b.author:'';
+   el('book-detail-author').hidden=!b.author;
+   el('book-detail-format').textContent=b.format;
+   el('book-detail-synopsis').replaceChildren(...b.synopsis.map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));
+   el('book-cart-notice').textContent='';bookButton();
+   if(updateURL)route('#book-'+id);el('book-detail-title').focus({preventScroll:true});
+ }
+ function makeCartRow(id){
+   const b=books.get(id), li=document.createElement('li');li.className='cart-item';
+   const cover=coverCopy(b);li.append(cover);
+   const area=document.createElement('div'),h=document.createElement('h3'),a=document.createElement('a'),p=document.createElement('p');
+   a.href='#book-'+id;a.textContent=b.title;a.addEventListener('click',e=>{e.preventDefault();showBook(id);});h.append(a);p.textContent='Forthcoming · price to be announced';area.append(h,p);li.append(area);
+   const remove=document.createElement('button');remove.type='button';remove.className='cart-remove';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+b.title+' from cart');
+   remove.addEventListener('click',()=>{cart.delete(id);saveCart();renderCart();el('cart-status').textContent=b.title+' removed.';el('cart-title').focus({preventScroll:true});});
+   li.append(remove);return li;
+ }
+ function renderCart(){
+   const list=el('cart-list');list.replaceChildren(...[...cart].map(makeCartRow));
+   if(!cart.size){const li=document.createElement('li');li.textContent='Your cart is empty.';list.append(li);}
+ }
+ function showCart(updateURL=true){show('cart');renderCart();el('cart-status').textContent='';if(updateURL)route('#preorder-cart');el('cart-title').focus({preventScroll:true});}
+ function browse(updateURL=true,reset=false,focus=true){
+   const former=active;if(reset){shelfScroll=0;setFilter('all');}show('shelf');active=null;
+   if(updateURL)route('#catalogue-title');if(focus){const target=!reset&&former?books.get(former)?.card:el('catalogue-title');target?.focus({preventScroll:true});}
+ }
+ cards.forEach(card=>card.addEventListener('click',e=>{e.preventDefault();showBook(card.dataset.book);}));
+ document.querySelectorAll('[data-open-cart]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate('#preorder-cart');}));
+ document.querySelectorAll('[data-browse-books]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();browse(true,true);}));
+ el('add-preorder').addEventListener('click',()=>{if(!active||cart.has(active))return;cart.add(active);saveCart();bookButton();el('book-cart-notice').textContent=books.get(active).title+' added to your cart.';});
+ document.querySelectorAll('[data-catalogue]').forEach(a=>a.addEventListener('click',()=>{if(pane.dataset.view||filter!=='all'){browse(false,true,false);route('#catalogue-title',true);}}));
+ el('home-logo').addEventListener('click',()=>{if(!pane.inert){browse(false,true,false);route('',true);}});
+ function applyRoute(){
+   const hash=location.hash;
+   const slug=hash.startsWith('#book-')?hash.slice(6):null;
+   if((slug&&books.has(slug))||hash==='#preorder-cart'||hash==='#account'){
+     if(pane.inert){pending=hash;el('wish').click();return;}
+     if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else showCart(false);
+   }else if(!pane.inert){browse(false,false,false);}
+ }
+ el('page').addEventListener('catalogue-ready',()=>{if(pending){pending=null;applyRoute();}});
+ window.addEventListener('popstate',applyRoute);
+ function navigate(hash){route(hash);applyRoute();}
+ const tabs=[...document.querySelectorAll('.collection-tab')], sections=[...document.querySelectorAll('[data-collection]')];
+ function setFilter(next){
+   filter=next;const tab=tabs.find(t=>t.dataset.filter===next);
+   tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',selected?'true':'false');t.tabIndex=selected?0:-1;});
+   el('collection-panel').dataset.filter=next;el('collection-panel').setAttribute('aria-labelledby',tab.id);
+   sections.forEach(section=>section.hidden=next!=='all'&&section.dataset.collection!==next);
+ }
+ tabs.forEach((tab,i)=>{
+   tab.addEventListener('click',()=>setFilter(tab.dataset.filter));
+   tab.addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%tabs.length;else if(e.key==='ArrowLeft')next=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=tabs.length-1;else return;e.preventDefault();setFilter(tabs[next].dataset.filter);tabs[next].focus();});
+ });
+ function refreshAccount(){
+   el('header-account-label').textContent=email?'Account':'Sign in';
+   el('account-signin').hidden=!!email;el('account-signedin').hidden=!email;
+   el('account-email-display').textContent=email;
+   accountPage.setAttribute('aria-labelledby',email?'account-welcome':'account-title');
+ }
+ function showAccount(updateURL=true){show('account');refreshAccount();if(updateURL)route('#account');el(email?'account-welcome':'account-title').focus({preventScroll:true});}
+ document.querySelectorAll('[data-open-account]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate('#account');}));
+ el('account-form').addEventListener('submit',e=>{e.preventDefault();email=el('account-email').value.trim();try{sessionStorage.setItem('dandelion-demo-email',email);}catch(e){}el('account-email').value='';showAccount(false);});
+ el('account-signout').addEventListener('click',()=>{email='';try{sessionStorage.removeItem('dandelion-demo-email');}catch(e){}showAccount(false);});
+ refreshCartCount();refreshAccount();setFilter('all');if(location.hash.startsWith('#book-')||location.hash==='#preorder-cart'||location.hash==='#account')applyRoute();
+})();
+</script>
 </body>
 </html>
