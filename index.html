@@ -429,9 +429,9 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   const FAIRY_APPROACH=1850;
   const fairyRoutes=[], fairyDust=[];
   const fairyColors=[
-    {light:'#FFF4D5',skin:'#F7E5CB',shade:'#BE9A85',hair:'#BCA58C',leaf:'#84C5BD',leafDark:'#427E82',wing:'255,238,199'},
-    {light:'#E3FFEF',skin:'#C9F0E7',shade:'#75B7BA',hair:'#8BCDD5',leaf:'#65C5BD',leafDark:'#267E8C',wing:'171,245,232'},
-    {light:'#EDE5FF',skin:'#DFD8F4',shade:'#9A91CC',hair:'#A9A1D5',leaf:'#A8ADD8',leafDark:'#626EAD',wing:'208,199,255'}
+    {light:'#FFFFF2',skin:'#E9F9E5',shade:'#91BEBB',hair:'#C0D9C6',leaf:'#A8E3CD',leafDark:'#477D83',wing:'246,255,219'},
+    {light:'#F3FFFF',skin:'#D5FFF4',shade:'#75B5C9',hair:'#A4DADE',leaf:'#9AF0D8',leafDark:'#458B9F',wing:'180,255,243'},
+    {light:'#FDFCFF',skin:'#F1E8FF',shade:'#A5A0CA',hair:'#C3BFDF',leaf:'#D3CCF3',leafDark:'#7C81B6',wing:'222,217,255'}
   ];
   const smooth=u=>u*u*(3-2*u);
   // Individual free-flight routes in bloom-relative coordinates. Each fairy
@@ -458,7 +458,9 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     const curve=Math.sin(Math.PI*e)*r.bend;
     const nx=r.from.x+dx*e-dy/len*curve,ny=r.from.y+dy*e+dx/len*curve;
     const sec=t/1000;
-    const size=clamp(R*(i===0?.19:i===1?.155:.165),25,49);
+    // Independent slow depth changes make nearby sprites slightly larger and brighter.
+    const depth=.5+.5*Math.sin(sec*(.29+i*.045)+i*2.35);
+    const size=clamp(R*(i===0?.091:i===1?.071:.077)*(.82+.24*depth),11,23);
     const x=clamp(hx+R*nx+Math.sin(sec*.91+i*4.1)*R*.025,W>=860?W*.49:size,W-size*.85);
     const y=clamp(hy+R*ny+Math.sin(sec*1.6+i*2.7)*R*.035,size,H-size*1.2);
     const dt=r.last?Math.max(.016,Math.min(.15,(t-r.last.t)/1000)):.033;
@@ -467,30 +469,35 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     r.turn+=(targetTurn-r.turn)*(1-Math.exp(-dt*2.4));
     r.lean+=(clamp(vx/150,-.26,.26)-r.lean)*(1-Math.exp(-dt*3));
     r.last={x,y,t};
-    return {x,y,size,angle:Math.atan2(hy-y,hx-x),alpha:i===0?.98:.89,turn:r.turn,lean:r.lean,vx,vy};
+    return {x,y,size,angle:Math.atan2(hy-y,hx-x),alpha:(i===0?.94:.87)*(.78+.22*depth),depth,turn:r.turn,lean:r.lean,vx,vy};
   }
   function drawFairy(f,t,i,casting){
     const {x,y,size,angle,alpha}=f, p=fairyColors[i],time=t/1000,scale=size/40;
     const phase=time*2.95+i*2.37,breath=Math.sin(time*1.45+i*2.7);
     const stride=Math.sin(time*1.7+i*1.45),drift=Math.sin(time*1.06+i*3.1);
     const cast=casting&&i===0, turn=cast?Math.cos(angle):f.turn;
-    const face=turn<0?-1:1, yaw=.61+.39*Math.abs(turn);
+    const face=turn<0?-1:1, yaw=.55+.45*Math.abs(turn), depth=f.depth??.75;
     const lean=cast?clamp(Math.cos(angle)*.18,-.18,.18):f.lean||0;
-    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
-    // Very soft luminous aura, barely larger than the creature.
-    ctx.save();const aura=ctx.createRadialGradient(0,-5,2,0,-5,45);
-    aura.addColorStop(0,'rgba('+p.wing+',.075)');aura.addColorStop(1,'rgba('+p.wing+',0)');
-    ctx.fillStyle=aura;ctx.fillRect(-45,-50,90,90);ctx.restore();
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;
+    // A compact core of bioluminescence with a soft, wide falloff. The
+    // dandelion remains much brighter and larger than each tiny fairy.
+    ctx.save();ctx.globalCompositeOperation=ADD;
+    const aura=ctx.createRadialGradient(0,-size*.16,0,0,-size*.16,size*1.6);
+    aura.addColorStop(0,'rgba('+p.wing+',.30)');aura.addColorStop(.24,'rgba('+p.wing+',.15)');aura.addColorStop(.54,'rgba('+p.wing+',.045)');aura.addColorStop(1,'rgba('+p.wing+',0)');
+    ctx.fillStyle=aura;ctx.fillRect(-size*1.7,-size*1.9,size*3.4,size*3.4);ctx.restore();
+    ctx.scale(scale,scale);ctx.shadowColor='rgba('+p.wing+',.72)';ctx.shadowBlur=3.5+depth*1.5;
     // Wings are hinged at the shoulder and independently rotate/open; upper
     // and lower lobes move at different amplitudes for a more organic beat.
     ctx.save();ctx.rotate(lean*.65);ctx.translate(0,-11);
     for(const side of [-1,1]){
       const flap=.56+.44*(.5+.5*Math.cos(phase+(side===1?.38:0)));
-      const rear=side===-face?1:.72;
-      ctx.save();ctx.scale(side*flap*rear,1);ctx.rotate(-.08+.085*Math.sin(phase+side*.4));
-      ctx.shadowColor='rgba('+p.wing+',.5)';ctx.shadowBlur=3;
-      const grad=ctx.createLinearGradient(0,0,26,-37);
-      grad.addColorStop(0,'rgba('+p.wing+',.24)');grad.addColorStop(.52,'rgba('+p.wing+',.52)');grad.addColorStop(1,'rgba('+p.wing+',.16)');
+      const rear=side===-face?1:.63+.18*yaw;
+      ctx.save();ctx.scale(side*flap*rear,1-.10*(1-rear));ctx.rotate(-.12+.14*Math.sin(phase+side*.4));
+      ctx.shadowColor='rgba('+p.wing+',.68)';ctx.shadowBlur=4;
+      // Light changes across the curved wing surface as it turns.
+      const grad=ctx.createLinearGradient(2,-3,31,-31);
+      const near=side===-face?1:.72,lit=.65+.35*Math.cos(phase+side*.4);
+      grad.addColorStop(0,'rgba('+p.wing+','+(.72*near)+')');grad.addColorStop(.21,'rgba('+p.wing+','+(.31*near)+')');grad.addColorStop(.56,'rgba('+p.wing+','+(.66*near*lit)+')');grad.addColorStop(.84,'rgba('+p.wing+','+(.87*near*lit)+')');grad.addColorStop(1,'rgba('+p.wing+',.19)');
       ctx.fillStyle=grad;ctx.strokeStyle='rgba('+p.wing+',.93)';ctx.lineWidth=.72;
       ctx.beginPath();ctx.moveTo(0,2);ctx.bezierCurveTo(4,-17,18,-34,34,-38);ctx.bezierCurveTo(34,-25,30,-15,21,-8);ctx.bezierCurveTo(15,-3,6,3,0,2);ctx.closePath();ctx.fill();ctx.stroke();
       ctx.save();ctx.rotate(.1*Math.sin(phase+.6));ctx.beginPath();ctx.moveTo(1,2);ctx.bezierCurveTo(11,-1,25,0,26,10);ctx.bezierCurveTo(26,18,16,20,10,14);ctx.quadraticCurveTo(3,8,1,2);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
@@ -501,39 +508,52 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     // Character rig. Body bank, head tilt, two changing knee bends, arm
     // swings, flowing hair and independent petal motion follow her flight.
     ctx.save();ctx.rotate(lean);ctx.scale(face*yaw,1);
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba('+p.wing+',.35)';ctx.shadowBlur=1.6;
-    const skin=ctx.createLinearGradient(-5,-28,8,30);
-    skin.addColorStop(0,p.light);skin.addColorStop(.52,p.skin);skin.addColorStop(1,p.shade);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba('+p.wing+',.65)';ctx.shadowBlur=2.3;
+    // Wraparound side light and a shaded edge model the rounded torso.
+    const skin=ctx.createLinearGradient(-7,-3,8,5);
+    skin.addColorStop(0,p.shade);skin.addColorStop(.24,p.skin);skin.addColorStop(.48,p.light);skin.addColorStop(.76,p.skin);skin.addColorStop(1,p.shade);
     // Flowing bent legs: hips, knee, ankle, and pointed foot.
     function leg(hx,hy,kx,ky,ax,ay,fx,fy,far){
-      ctx.strokeStyle=far?p.shade:p.skin;ctx.lineWidth=far?3.5:4.15;
-      ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo((hx+kx)/2-1,(hy+ky)/2,kx,ky);ctx.quadraticCurveTo((kx+ax)/2,(ky+ay)/2,ax,ay);ctx.stroke();
-      ctx.strokeStyle=far?p.shade:p.light;ctx.lineWidth=2.2;
+      const limb=()=>{ctx.beginPath();ctx.moveTo(hx,hy);ctx.quadraticCurveTo((hx+kx)/2-1,(hy+ky)/2,kx,ky);ctx.quadraticCurveTo((kx+ax)/2,(ky+ay)/2,ax,ay);};
+      ctx.strokeStyle=far?p.shade:p.skin;ctx.lineWidth=far?3.8:4.6;limb();ctx.stroke();
+      ctx.save();ctx.translate(-.55,-.25);ctx.strokeStyle=far?p.skin:p.light;ctx.lineWidth=far?1.4:2.1;limb();ctx.stroke();ctx.restore();
+      ctx.strokeStyle=far?p.skin:p.light;ctx.lineWidth=2.2;
       ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo((ax+fx)/2,fy,fx,fy);ctx.stroke();
     }
-    const bend=4.5*stride, lift=4.2*Math.sin(time*1.37+i*1.9);
-    leg(-2,10,-10+lift,22+2*stride,-17+lift*.7,15+bend,-20+lift*.7,17+bend,true);
-    leg(2,10,4+bend*.55,25+lift*.5,-4+bend,38+lift,-7+bend,41+lift,false);
+    // Different choreography for each fairy, not just a time-shift of one pose.
+    // Lead: poised reaching, with one trailing bent leg. Second: knees
+    // tucked in a little leap. Third: long dancer's extension and soft kick.
+    const bend=4.5*stride,lift=4.2*Math.sin(time*1.37+i*1.9),float=Math.sin(time*1.1+i*3.2);
+    if(i===0){
+      leg(-2,10,-10+lift,22+2*stride,-18+lift*.7,15+bend,-21+lift*.7,17+bend,true);
+      leg(2,10,4+bend*.55,25+lift*.5,-3+bend,38+lift,-6+bend,41+lift,false);
+    }else if(i===1){
+      leg(-2,10,-14+lift*.55,17+float*3,-21+float*2,8+bend*.5,-24+float*2,9+bend*.5,true);
+      leg(2,10,12+bend*.6,21+lift*.5,0+float*3,25+lift, -3+float*3,28+lift,false);
+    }else{
+      leg(-2,10,-13+lift*.5,25+float*2,-25+lift,32+bend,-28+lift,34+bend,true);
+      leg(2,10,10+bend*.7,18+lift*.5,19+float*2,12+bend*.65,22+float*2,13+bend*.65,false);
+    }
     // Rear arm lightly opens and closes, animated at elbow and wrist.
     ctx.strokeStyle=p.shade;ctx.lineWidth=2.7;
     ctx.beginPath();ctx.moveTo(-2,-9);ctx.quadraticCurveTo(-9,-5,-11-2*stride,1+2*breath);ctx.quadraticCurveTo(-15,3+drift,-18-2*stride,0+3*drift);ctx.stroke();
     ctx.fillStyle=p.skin;ctx.beginPath();ctx.ellipse(-18-2*stride,0+3*drift,1.9,1.2,-.25,0,Math.PI*2);ctx.fill();
     // Waist and leaf bodice.
     ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(-2,-15);ctx.quadraticCurveTo(-4,-10,-6,-7);ctx.lineTo(-3,4);ctx.quadraticCurveTo(1,6,5,2);ctx.lineTo(5,-7);ctx.quadraticCurveTo(2,-11,2,-15);ctx.closePath();ctx.fill();
-    const bodice=ctx.createLinearGradient(-6,-9,6,8);bodice.addColorStop(0,p.leaf);bodice.addColorStop(1,p.leafDark);ctx.fillStyle=bodice;
+    const bodice=ctx.createLinearGradient(-6,-2,7,0);bodice.addColorStop(0,p.leafDark);bodice.addColorStop(.34,p.leaf);bodice.addColorStop(.52,p.light);bodice.addColorStop(.65,p.leaf);bodice.addColorStop(1,p.leafDark);ctx.fillStyle=bodice;
     ctx.beginPath();ctx.moveTo(-5,-8);ctx.quadraticCurveTo(-1,-5,0,-8);ctx.quadraticCurveTo(3,-5,5,-8);ctx.bezierCurveTo(7,-3,3,1,5,5);ctx.quadraticCurveTo(0,8,-4,5);ctx.quadraticCurveTo(-3,1,-5,-8);ctx.closePath();ctx.fill();
     ctx.strokeStyle=p.light;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(-3,-6);ctx.quadraticCurveTo(1,-1,4,4);ctx.stroke();
     // Separately fluttering layered leaf petals, not a rigid triangle.
     for(let j=0;j<7;j++){
       const n=j-3,wave=Math.sin(time*2.1+j*.82+i)*1.6,tipX=n*4-2+wave,tipY=17+4*(1-Math.abs(n)/3)+wave;
-      ctx.fillStyle=j%2?p.leafDark:p.leaf;
+      const petal=ctx.createLinearGradient(tipX-4,9,tipX+4,10);petal.addColorStop(0,p.leafDark);petal.addColorStop(.42,j%2?p.leaf:p.light);petal.addColorStop(.72,p.leaf);petal.addColorStop(1,p.leafDark);ctx.fillStyle=petal;
       ctx.beginPath();ctx.moveTo(n*1.3,4);ctx.quadraticCurveTo(tipX-4,9,tipX,tipY);ctx.quadraticCurveTo(tipX+4,10,n*1.3+2,4);ctx.fill();
       ctx.strokeStyle='rgba('+p.wing+',.36)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(n*1.3+1,5);ctx.quadraticCurveTo(tipX,11,tipX,tipY-2);ctx.stroke();
     }
     // Moving head with distinct nose, cheek, tiny eye, smile and swept hair.
     ctx.save();ctx.translate(0,-16);ctx.rotate(.08*drift-.07*lean);
     ctx.fillStyle=p.hair;ctx.beginPath();ctx.moveTo(3,-12);ctx.bezierCurveTo(-4,-17,-10,-12,-11,-5);ctx.bezierCurveTo(-12,0,-15,2,-18,4+2*breath);ctx.quadraticCurveTo(-10,6+2*breath,-6,0);ctx.quadraticCurveTo(-8,5,-13,7+2*drift);ctx.bezierCurveTo(-4,7,-1,1,0,-5);ctx.closePath();ctx.fill();
-    ctx.fillStyle=skin;ctx.beginPath();ctx.moveTo(-4,-11);ctx.bezierCurveTo(2,-15,7,-10,7,-5);ctx.quadraticCurveTo(7,-3,10,-1);ctx.lineTo(7.5,0);ctx.quadraticCurveTo(7,4,3,5);ctx.quadraticCurveTo(-2,6,-5,1);ctx.bezierCurveTo(-7,-3,-7,-8,-4,-11);ctx.closePath();ctx.fill();
+    const faceLight=ctx.createRadialGradient(1,-8,.6,1,-5,10);faceLight.addColorStop(0,p.light);faceLight.addColorStop(.6,p.skin);faceLight.addColorStop(1,p.shade);ctx.fillStyle=faceLight;ctx.beginPath();ctx.moveTo(-4,-11);ctx.bezierCurveTo(2,-15,7,-10,7,-5);ctx.quadraticCurveTo(7,-3,10,-1);ctx.lineTo(7.5,0);ctx.quadraticCurveTo(7,4,3,5);ctx.quadraticCurveTo(-2,6,-5,1);ctx.bezierCurveTo(-7,-3,-7,-8,-4,-11);ctx.closePath();ctx.fill();
     ctx.fillStyle=p.hair;ctx.beginPath();ctx.moveTo(-5,-11);ctx.bezierCurveTo(0,-16,6,-11,7,-8);ctx.quadraticCurveTo(1,-10,-3,-3);ctx.quadraticCurveTo(-6,-1,-7,-3);ctx.closePath();ctx.fill();
     // Elfin ear and short wisps of hair.
     ctx.fillStyle=p.skin;ctx.beginPath();ctx.moveTo(-4,-2);ctx.lineTo(-10,-5);ctx.quadraticCurveTo(-7,1,-3,1);ctx.fill();
@@ -585,7 +605,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
       if(fairyCue){
         const q=clamp((t-fairyCue.start)/FAIRY_APPROACH,0,1);
         if(i===0){
-          const from=fairyCue.from||f,a=-.58,size=clamp(R*.23,32,59),reach=31*size/40;
+          const from=fairyCue.from||f,a=-.58,size=clamp(R*.12,18,30),reach=31*size/40;
           const tx=hx-Math.cos(a)*reach,ty=hy-Math.sin(a)*reach,e=smooth(q),fx=from.x+(tx-from.x)*e,fy=from.y+(ty-from.y)*e-Math.sin(Math.PI*q)*R*.12;
           f={...f,x:fx,y:fy,size:from.size+(size-from.size)*e,angle:Math.atan2(hy-fy,hx-fx),alpha:1};
           if(q===1&&!fairyCue.contact){fairyCue.contact=true;touchAt=t;fairyCue.scatter=fairyFlight.map(v=>({...v}));burst(t);}
@@ -598,7 +618,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
       const prev=fairyFlight[i],r=fairyRoutes[i];
       if(f.alpha>.03&&prev&&t-r.emit>rnd(95,150)&&fairyDust.length<90){
         r.emit=t;const d=Math.hypot(f.x-prev.x,f.y-prev.y);
-        if(d>0.15||Math.random()<.22)fairyDust.push({x:f.x+rnd(-3,3),y:f.y+f.size*.16+rnd(-3,3),vx:rnd(-5,5),vy:rnd(1,8),born:t,life:rnd(850,1650),r:rnd(.48,1.3),alpha:rnd(.22,.62)*f.alpha,color:fairyColors[i].wing,ph:rnd(0,6.28)});
+        if(d>0.15||Math.random()<.22)fairyDust.push({x:f.x+rnd(-3,3),y:f.y+f.size*.16+rnd(-3,3),vx:rnd(-5,5),vy:rnd(1,8),born:t,life:rnd(850,1650),r:rnd(.4,.96),alpha:rnd(.18,.48)*f.alpha,color:fairyColors[i].wing,ph:rnd(0,6.28)});
       }
       fairyFlight[i]=f;
       if(f.alpha>.01) drawFairy(f,t,i,!!(fairyCue&&i===0));
