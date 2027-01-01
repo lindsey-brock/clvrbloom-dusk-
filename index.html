@@ -460,17 +460,24 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     return {x:f.x+f.s*(c*x-s*y),y:f.y+f.s*(s*x+c*y)};
   }
   function drawWing(t,far,fly){
-    const sec=t/1000,phase=sec*3.1+(far?.12:0);
-    // Anatomical hinge: project a turning wing plane around a fixed
-    // shoulder axis. From fully spread to almost edge-on, then reopen.
-    // The pair is synchronized (a tiny lag prevents a mechanical look).
+    const sec=t/1000,phase=sec*3.1+(far?.11:0);
+    // Opposing wing hinges, not a shared scale transform. Both wing pairs
+    // fold into nearly parallel planes above the shoulder. On the power
+    // stroke the near pair rotates outward/back and the far pair rotates
+    // outward/forward. Their projections lie on opposite sides of the
+    // shoulder, so the four membranes actually spread apart in silhouette.
     const beat=.5+.5*Math.cos(phase);
-    const hinge=.15+1.31*Math.pow(1-beat,1.08);
-    const projection=Math.cos(hinge);
-    ctx.save();ctx.translate(3,-27);
-    ctx.rotate((far?-.36:.08)*projection+.045*Math.sin(phase));
-    ctx.transform((far?.92:1.13)*projection,(far?-.10:.12)*Math.sin(hinge),0,far?1.06:1.25,0,0);
-    ctx.globalAlpha*=(far?.56:1)*(.68+.32*beat);
+    const spread=.10+1.28*beat,side=far?-1:1;
+    const folded=Math.cos(spread),opened=Math.sin(spread);
+    // Project the same span and chord axes for each wing, with opposite
+    // signed rotation around the longitudinal shoulder hinge.
+    const spanX=.43*folded+side*1.0*opened;
+    const spanY=-.15*folded-side*.20*opened;
+    const chordX=.06*folded+side*.09*opened;
+    const chordY=1.08+.07*beat;
+    ctx.save();ctx.translate(far?1.4:3.2,far?-27.8:-26.2);
+    ctx.transform(spanX*(far?.91:1.04),spanY,chordX,chordY*(far?.93:1.08),0,0);
+    ctx.globalAlpha*=(far?.62:1)*(.88+.12*beat);
     const upper=()=>{ M(0,0); C(7,-24,24,-51,53,-70); C(66,-81,80,-87,96,-88);
       C(92,-70,92,-57,79,-43); Q(76,-35,63,-29); Q(58,-18,45,-16); C(34,-7,15,-2,0,0); };
     const lower=()=>{ M(0,1); C(17,-9,48,-10,68,1); C(86,12,79,22,70,25);
