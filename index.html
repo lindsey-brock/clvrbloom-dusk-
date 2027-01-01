@@ -250,6 +250,63 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 @media(max-width:859px){.site-header .links{width:100%;justify-content:flex-start;gap:8px clamp(12px,3vw,26px)}}
 @media(max-width:520px){.site-header nav{gap:12px;padding-block:14px 12px}.site-header .links{gap:7px 12px;font-size:14px;flex-wrap:wrap}.site-header .links a:not(.cta){display:inline-flex;align-items:center}.site-header .links .account-link{padding:7px 13px}.site-header .links .header-cart{min-height:38px}.site-header .cart-icon{width:21px;height:21px}.collection-tabs{gap:3px 8px;justify-content:flex-start;margin-bottom:26px}.collection-tab{font-size:14px;padding:8px 5px}}
 </style>
+
+<style>
+.about-menu{position:relative;display:inline-flex;align-items:center}
+.about-toggle{font:inherit;letter-spacing:inherit;color:var(--ink);border:0;background:none;cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.about-toggle:hover,.about-toggle[aria-expanded=true]{color:var(--gold)}
+.menu-chevron{width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.about-toggle[aria-expanded=true] .menu-chevron{transform:rotate(225deg);margin-top:3px}
+.about-menu-links{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;background:#10226c;border:1px solid var(--rule);box-shadow:0 12px 30px #0006;z-index:5;display:flex;flex-direction:column;padding:7px 0}
+.site-header .links .about-menu-links a{display:block;padding:12px 17px;font-size:15px;white-space:nowrap}
+.site-header .links .about-menu-links a:hover{background:#ffffff0b}
+.readers-page,.press-information{padding-block:48px 80px}
+.readers-intro,.information-lede{font-size:clamp(18px,2.1vw,24px);font-weight:300;color:var(--ink-soft);line-height:1.55;max-width:65ch;margin:12px 0 42px}
+.readers-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.reader-resource{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);align-items:start;gap:22px;border:1px solid var(--rule);background:rgba(10,23,86,.65);padding:24px}
+.resource-illustration{aspect-ratio:3/4;background-size:cover;background-position:center 73%;border:1px solid #d5c7ac;max-width:100%;width:100%;min-height:0}
+.resource-copy{min-width:0}
+.resource-copy .book-format{margin:0 0 8px}
+.resource-copy h3,.press-information h3{font:400 clamp(25px,3vw,34px)/1.07 var(--display);color:var(--ink);margin:0 0 10px;letter-spacing:-.02em}
+.resource-copy p,.resource-copy li,.press-information p:not(.information-lede),.submission-list li{font-size:16px;line-height:1.55;color:var(--ink-soft)}
+.resource-copy p{margin:0 0 14px}
+.resource-copy details{margin:14px 0}
+.resource-copy summary{cursor:pointer;color:var(--ink);font-weight:500;min-height:44px;display:list-item;padding:12px 0;box-sizing:border-box;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.resource-copy summary:hover{color:var(--gold)}
+.resource-worksheet{padding:14px 0}
+.resource-worksheet ol{padding-left:20px;margin:12px 0 16px}
+.resource-worksheet li{margin-bottom:8px}
+.resource-book{font-size:14px;line-height:1.5;color:var(--ink);text-underline-offset:3px}
+.resource-print{background:transparent;color:var(--ink);border:1px solid var(--rule);padding:9px 14px;font:inherit;cursor:pointer}
+.resource-print:hover,.resource-book:hover{color:var(--gold)}
+.information-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(25px,5vw,75px);align-items:start}
+.press-information .information-lede{margin:0 0 20px}
+.press-information p:not(.information-lede){margin:0 0 22px}
+.press-information h3{margin:32px 0 12px}
+.press-information .btn{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.information-aside{padding:24px;background:rgba(10,23,86,.65);border:1px solid var(--rule)}
+.information-aside .resource-illustration{aspect-ratio:4/3;background-position:center 70%}
+.information-aside h3{margin:22px 0 12px}
+.information-aside .book-format{color:var(--gold)!important}
+.submission-list{padding-left:24px;margin:0 0 24px}
+.submission-list li{padding-bottom:8px}
+@media(min-width:860px){.site-header .links{gap:8px clamp(13px,2vw,30px)}}
+@media(max-width:720px){.readers-resources,.information-layout{grid-template-columns:1fr}.readers-page,.press-information{padding-block:30px 58px}.reader-resource{gap:14px;padding:17px;grid-template-columns:86px minmax(0,1fr)}.information-aside{max-width:440px}.readers-intro{margin-bottom:25px}.about-menu-links{min-width:200px}}
+@media(max-width:520px){.site-header .links{gap:7px 10px}.about-menu-links{left:-40px}.about-toggle{min-height:38px}.reader-resource{grid-template-columns:72px minmax(0,1fr);padding:14px;gap:12px}}
+@media print{
+ html,body{background:white!important;color:black!important}
+ body.printing-resource .page{height:auto;overflow:visible;background:white}
+ body.printing-resource .site-header,body.printing-resource canvas,body.printing-resource #hero,body.printing-resource #onb>section:not(#little-readers-page),body.printing-resource #readers-title,body.printing-resource .readers-intro,body.printing-resource .resource-illustration,body.printing-resource .resource-book,body.printing-resource .resource-print,body.printing-resource .reader-resource:not(.resource-printing){display:none!important}
+ body.printing-resource #track{transform:none!important;display:block;width:100%;height:auto;overflow:visible}
+ body.printing-resource #onb{width:100%;height:auto;overflow:visible;display:block}
+ body.printing-resource #little-readers-page{padding:0;max-width:none}
+ body.printing-resource .readers-resources,body.printing-resource .reader-resource{display:block;border:0;background:white;max-width:none;padding:0}
+ body.printing-resource .resource-copy *{color:black!important}
+ body.printing-resource .resource-copy summary{display:none!important}
+ body.printing-resource .resource-copy h3{font-size:26pt}
+ body.printing-resource .resource-copy p,body.printing-resource .resource-copy li{font-size:13pt;line-height:1.5}
+}
+</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -260,8 +317,14 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
         <a class="logo" id="home-logo" href="#" aria-label="Dandelion Seed Press"><span class="wordmark" aria-hidden="true">Dandelion <i>Seed Press</i></span><svg class="bloom" aria-hidden="true"></svg></a>
         <div class="links">
           <a href="#catalogue-title" data-catalogue>Books</a>
-          <a href="#">About</a>
-          <a href="#">Approach</a>
+          <div class="about-menu">
+            <button type="button" class="about-toggle" id="about-toggle" aria-expanded="false" aria-controls="about-menu-links">About <span class="menu-chevron" aria-hidden="true"></span></button>
+            <div class="about-menu-links" id="about-menu-links" hidden>
+              <a href="#about" data-page-route>About us</a>
+              <a href="#submissions" data-page-route>Manuscript submissions</a>
+            </div>
+          </div>
+          <a href="#little-readers" data-page-route>Little Readers</a>
           <a class="cta account-link" href="#account" data-open-account><span id="header-account-label">Sign in</span></a>
           <a class="header-cart" href="#preorder-cart" data-open-cart aria-label="Pre-order cart, 0 items"><svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="10" cy="20" r="1.1"/><circle cx="19" cy="20" r="1.1"/></svg><span data-cart-count>(0)</span></a>
         </div>
@@ -388,6 +451,65 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
             <button type="button" class="link account-signout" id="account-signout">Sign out</button>
           </div>
         </div>
+      </section>
+      <section id="little-readers-page" class="book-page gutter readers-page" hidden aria-labelledby="readers-title">
+        <h2 id="readers-title" tabindex="-1">Little Readers</h2>
+        <p class="readers-intro">The adventure continues beyond the last page. Explore creative activities, gentle reflections and hands-on discoveries to share with curious little readers.</p>
+        <div class="readers-resources">
+          <article class="reader-resource" id="resource-stars">
+            <div class="resource-illustration cover-art-13" aria-hidden="true"></div>
+            <div class="resource-copy"><p class="book-format">Science &amp; discovery</p><h3>My night-sky notebook</h3><p>Become a stargazer and notice how the sky changes over time.</p>
+              <details><summary>Open activity</summary><div class="resource-worksheet"><p><strong>You will need:</strong> paper, a pencil, and a grown-up to go outside with you.</p><ol><li>Look at the evening sky together from a safe place.</li><li>Sketch the Moon, if visible, and any bright points you notice.</li><li>Write or draw one question about what you saw.</li><li>Look again on another night. What has changed?</li></ol><p><strong>Wonder together:</strong> The Moon does not make its own light; it reflects sunlight. How might that explain its changing appearance?</p><button class="resource-print" type="button" data-print-resource="resource-stars">Print activity</button></div></details>
+              <a class="resource-book" href="#book-suitcase-full-of-stars" data-page-route>Inspired by The Suitcase Full of Stars</a>
+            </div>
+          </article>
+          <article class="reader-resource" id="resource-weather">
+            <div class="resource-illustration cover-art-10" aria-hidden="true"></div>
+            <div class="resource-copy"><p class="book-format">Feelings &amp; reflection</p><h3>What is my inner weather?</h3><p>Give big feelings a shape, a colour and a name.</p>
+              <details><summary>Open activity</summary><div class="resource-worksheet"><p><strong>You will need:</strong> coloured pencils and paper.</p><ol><li>Draw a little sky that shows how you feel right now.</li><li>Add any clouds, sunshine, rain or other shapes that fit your feelings.</li><li>Try naming the feelings. More than one can be present at once.</li><li>Think of something that would feel comforting or helpful today.</li></ol><p><strong>Wonder together:</strong> Feelings can change like the weather, and we don't have to make them disappear before we deserve care.</p><button class="resource-print" type="button" data-print-resource="resource-weather">Print activity</button></div></details>
+              <a class="resource-book" href="#book-cloud-that-followed-me" data-page-route>Inspired by The Cloud That Followed Me</a>
+            </div>
+          </article>
+          <article class="reader-resource" id="resource-forest">
+            <div class="resource-illustration cover-art-07" aria-hidden="true"></div>
+            <div class="resource-copy"><p class="book-format">Creative storytelling</p><h3>A tale from the enchanted woods</h3><p>Imagine a tiny world and bring it to life in a story of your own.</p>
+              <details><summary>Open activity</summary><div class="resource-worksheet"><p><strong>You will need:</strong> paper, pencils and your imagination.</p><ol><li>Invent a forest creature with a secret wish.</li><li>Draw a map showing its home and a mysterious hidden place.</li><li>Choose an unexpected friend to help on the journey.</li><li>Tell or write what happens when they find the hidden place.</li></ol><p><strong>Wonder together:</strong> What makes a character memorable? Can the smallest creature be the hero?</p><button class="resource-print" type="button" data-print-resource="resource-forest">Print activity</button></div></details>
+              <a class="resource-book" href="#book-lantern-fox" data-page-route>Inspired by The Lantern Fox</a>
+            </div>
+          </article>
+          <article class="reader-resource" id="resource-seeds">
+            <div class="resource-illustration cover-art-15" aria-hidden="true"></div>
+            <div class="resource-copy"><p class="book-format">Nature &amp; discovery</p><h3>From little seed to little plant</h3><p>Discover what happens when a seed wakes up and begins to grow.</p>
+              <details><summary>Open activity</summary><div class="resource-worksheet"><p><strong>You will need:</strong> a dry bean, a clear cup, damp paper towel and an adult helper.</p><ol><li>Place the bean beside a damp paper towel inside the cup.</li><li>Keep the towel damp, not soaked, in a warm place with indirect light.</li><li>Look each day and sketch any roots or shoots you see.</li><li>When a shoot has grown, ask a grown-up to help transfer it to soil.</li></ol><p><strong>Wonder together:</strong> Seeds need suitable conditions to germinate; growing plants also need light. What changes did you observe?</p><button class="resource-print" type="button" data-print-resource="resource-seeds">Print activity</button></div></details>
+              <a class="resource-book" href="#book-garden-inside-a-book" data-page-route>Inspired by The Garden Inside a Book</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="about-page" class="book-page gutter press-information" hidden aria-labelledby="about-title">
+        <h2 id="about-title" tabindex="-1">About Dandelion Seed Press</h2>
+        <div class="information-layout"><div>
+          <p class="information-lede">Little stories. Endless wonder.</p>
+          <p>We believe a book can be the beginning of something extraordinary: a question, a new feeling, an unexpected friendship or a little spark of imagination.</p>
+          <p>Dandelion Seed Press is a children's publishing concept devoted to stories that spark curiosity, nurture kindness and make the world feel a little more magical.</p>
+          <h3>Stories for curious hearts</h3>
+          <p>Our planned catalogue brings together timeless illustrated classics, enchanting fantasy, gentle stories about feelings and imaginative adventures grounded in real science and life.</p>
+          <h3>Beyond the pages</h3>
+          <p>Through Little Readers, we want to inspire children and the grown-ups who read with them to keep creating, asking questions and discovering together.</p>
+          <a class="btn" href="#little-readers" data-page-route>Explore Little Readers</a>
+        </div><aside class="information-aside"><div class="resource-illustration cover-art-07" aria-hidden="true"></div><h3>For authors and illustrators</h3><p>Interested in sharing a story with Dandelion Seed Press?</p><a class="link" href="#submissions" data-page-route>Manuscript submissions</a></aside></div>
+      </section>
+      <section id="submissions-page" class="book-page gutter press-information" hidden aria-labelledby="submissions-title">
+        <nav class="book-page-nav" aria-label="About navigation"><a href="#about" data-page-route>About us</a></nav>
+        <h2 id="submissions-title" tabindex="-1">Manuscript submissions</h2>
+        <div class="information-layout"><div>
+          <p class="information-lede">Good stories begin with a little seed.</p>
+          <p>We hope to welcome authors and illustrators whose work nurtures curiosity, kindness, imagination and a love of reading.</p>
+          <h3>Stories we hope to explore</h3>
+          <ul class="submission-list"><li>Original fantasy and magical stories for children</li><li>Books that help little readers explore their feelings and relationships</li><li>Imaginative stories that open a window onto science, nature and everyday life</li></ul>
+          <h3>Before you submit</h3>
+          <p>Submission guidelines, formats, eligibility and publishing terms will be shared here once the press is ready to receive manuscripts.</p>
+        </div><aside class="information-aside submission-status"><p class="book-format">Submissions not yet open</p><h3>Coming in the future</h3><p>We're developing our first catalogue. We are not accepting manuscripts or collecting author information through this preview.</p></aside></div>
       </section>
     </div>
 
@@ -1119,7 +1241,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 <script>
 (function(){
  const details=[["peter-rabbit", "Picture book series", ["Step into Beatrix Potter’s countryside, where a little rabbit in a blue jacket cannot resist the temptations of Mr. McGregor’s garden. Peter’s mischief, narrow escapes and return to the safety of home introduce a world of determined animals, cosy burrows and everyday adventures.", "The collection brings together selected tales from Potter’s beloved animal stories, celebrating curiosity, independence and the small lessons that can be found close to home."]], ["alice-in-wonderland", "Picture book edition", ["When Alice follows a white rabbit down a rabbit hole, she lands in a world where nothing behaves quite as expected. A curious tea party, a mysterious smiling cat and a queen with peculiar rules turn an ordinary afternoon into an extraordinary adventure.", "This planned illustrated picture-book adaptation introduces young readers to Lewis Carroll’s playful logic, surprising characters and joyful nonsense, inviting them to question the familiar and delight in the unexpected."]], ["pinocchio", "Planned classic reprint", ["Geppetto carves a wooden puppet that springs to life, but Pinocchio soon finds that the world outside his workshop is full of temptations, strange companions and unexpected dangers. His longing to become a real boy leads him through a series of adventures that test his judgment and courage.", "Carlo Collodi’s tale follows a mischievous child learning the value of honesty, responsibility and love, while discovering what it means to care for someone beyond himself."]], ["wizard-of-oz", "Planned classic reprint", ["A cyclone carries Dorothy and her little dog Toto from Kansas into the strange and colourful Land of Oz. Following the yellow brick road to the Emerald City, she meets a scarecrow searching for a brain, a tin woodman longing for a heart and a lion who believes he has no courage.", "Together they face unexpected challenges in their search for the Wizard. L. Frank Baum’s adventure celebrates companionship, resourcefulness and the discovery that the qualities we seek may already be within us."]], ["peter-pan", "Planned classic reprint", ["Peter Pan arrives at the Darling children’s window and carries Wendy, John and Michael away to Neverland, an island of flying children, fairies, pirates and extraordinary adventures. There they encounter the Lost Boys and the formidable Captain Hook.", "J. M. Barrie’s story explores the enchantment and uncertainty of childhood, the pull of home and the tension between the freedom of make-believe and the changes that come with growing up."]], ["treasure-island", "Planned classic reprint", ["When young Jim Hawkins discovers a mysterious treasure map, he sets sail on an expedition that soon becomes far more dangerous than anyone expected. On board the Hispaniola he encounters the charming and unpredictable Long John Silver, whose intentions are not quite what they seem.", "Robert Louis Stevenson’s seafaring adventure is a tale of hidden treasure, shifting loyalties and hard-won courage, inviting readers to consider who deserves their trust and what it means to act bravely."]], ["a-little-princess", "Planned classic reprint", ["Sara Crewe arrives at a London boarding school with a vivid imagination and a comfortable life. When her circumstances suddenly change, she is forced to exchange beautiful rooms and fine clothes for hard work and a lonely attic.", "Yet Sara refuses to let hardship extinguish her kindness or dignity. Frances Hodgson Burnett’s story celebrates the imaginative resilience that helps us endure difficult times, and the generosity that can transform the lives of others."]], ["lantern-fox", "Original picture-book concept", ["In a forest where forgotten wishes lie hidden beneath leaves, a small fox carries a lantern that glows whenever someone hopes for something they cannot put into words. One evening, a mysterious trail leads the fox to an abandoned clearing where the wishes have begun to disappear.", "With the help of creatures who have almost stopped believing in magic, the fox must find the source of the darkness and discover that a wish can become a little brighter when it is shared."]], ["girl-who-caught-a-star", "Original picture-book concept", ["On a night when the stars are unusually quiet, a girl discovers a tiny fallen star tangled in the branches of an enchanted tree. It cannot shine until it returns to the sky, but the path to its home is hidden behind moonlit gardens and sleeping mountains.", "Together they follow mysterious signs through an impossible landscape, meeting guardians who teach them how small acts of kindness can illuminate even the darkest places."]], ["dragon-beneath-the-roots", "Original picture-book concept", ["At the foot of an ancient tree, an inquisitive child finds a door no bigger than a leaf. Beneath the roots lies a forgotten kingdom of miniature towers, moss-covered bridges and a tiny dragon entrusted with protecting its sleeping magic.", "When the kingdom’s light begins to fade, the reluctant dragon must learn to accept help from an unexpected visitor. A whimsical tale of loyalty, wonder and unlikely friendship."]], ["cloud-that-followed-me", "Original picture-book concept", ["One morning a child wakes up with a little grey cloud following everywhere. It drizzles during playtime, hovers over the dinner table and refuses to disappear, no matter how hard the child tries to smile.", "With gentle support, the child begins to notice what the cloud is trying to say, names difficult feelings and learns to make room for sadness without being defined by it. The story opens conversations about emotional acceptance and asking for help."]], ["thread-between-us", "Original picture-book concept", ["When two inseparable friends discover that one of them must move away, they imagine a delicate golden thread running between their homes. At first, the distance feels impossibly large, and there are days when the thread seems almost invisible.", "They discover small ways to stay connected: letters, shared memories and new stories to tell. The thread becomes a metaphor for how attachment can endure change, while leaving room for new friendships and experiences."]], ["little-lantern-of-courage", "Original picture-book concept", ["A small bear longs to explore beyond the familiar edge of the woods, but every unknown sound and shadow feels too big. A trusted friend offers a little lantern, not to banish fear, but to light just the next step.", "The bear learns to pause, ask for support and choose small challenges at a comfortable pace. The story shows children that courage does not require the absence of fear, and that trying again can be enough."]], ["suitcase-full-of-stars", "Astronomy & space", ["An old suitcase opens onto a night sky, carrying a curious child on an imagined journey from Earth and its Moon to our neighbouring planets, the Sun and distant galaxies. Each stop becomes a question about the real universe: what is a star, why does it shine, and how far does its light travel?", "The adventure combines wonder with age-appropriate astronomy, introducing the solar system, stars, galaxies and the immense scale of space. A proposed discovery section would invite children to observe the night sky and compare planets with stars."]], ["whale-i-drew-in-the-sky", "Ocean life & conservation", ["A child sketches a whale drifting above the rooftops and imagines travelling beside it. Looking for the real animal behind the drawing, the child discovers that whales live in oceans, breathe air at the surface and communicate through sounds that can travel underwater.", "The journey introduces marine mammals, migration, ocean habitats and the ways people can help protect them. A proposed discovery section would explore real whale behaviours and help young readers understand why healthy oceans matter."]], ["garden-inside-a-book", "Plants & ecosystems", ["A child opens a book to find a miniature garden growing between its pages. Following a tiny seed through its first roots, shoots and flowers, the child discovers how water, sunlight, soil and air help plants grow, and meets the pollinators that visit their flowers.", "The story connects an imagined garden to real plant life cycles and the interdependence of living things. A proposed discovery section would invite children to observe a seed germinating and look for the relationships between plants, insects and their surroundings."]]];
- const pane=document.getElementById('onb'), shelf=pane.querySelector('.onb-body'), detail=document.getElementById('book-detail'), cartPage=document.getElementById('preorder-cart'), accountPage=document.getElementById('account-page');
+ const pane=document.getElementById('onb'), shelf=pane.querySelector('.onb-body'), detail=document.getElementById('book-detail'), cartPage=document.getElementById('preorder-cart'), accountPage=document.getElementById('account-page'), readersPage=document.getElementById('little-readers-page'), aboutPage=document.getElementById('about-page'), submissionsPage=document.getElementById('submissions-page');
  const cards=[...document.querySelectorAll('.book-card-link')];
  const books=new Map(cards.map((card,i)=>{
    const [slug,format,synopsis]=details[i];
@@ -1136,7 +1258,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  function show(view){
    const wasShelf=!shelf.hidden;
    if(wasShelf&&view!=='shelf')shelfScroll=pane.scrollTop;
-   shelf.hidden=view!=='shelf';detail.hidden=view!=='book';cartPage.hidden=view!=='cart';accountPage.hidden=view!=='account';
+   shelf.hidden=view!=='shelf';detail.hidden=view!=='book';cartPage.hidden=view!=='cart';accountPage.hidden=view!=='account';readersPage.hidden=view!=='readers';aboutPage.hidden=view!=='about';submissionsPage.hidden=view!=='submissions';
    if(view==='shelf'){delete pane.dataset.view;pane.scrollTop=shelfScroll;}
    else{pane.dataset.view=view;pane.scrollTop=0;}
  }
@@ -1185,9 +1307,9 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  function applyRoute(){
    const hash=location.hash;
    const slug=hash.startsWith('#book-')?hash.slice(6):null;
-   if((slug&&books.has(slug))||hash==='#preorder-cart'||hash==='#account'){
+   if((slug&&books.has(slug))||hash==='#preorder-cart'||hash==='#account'||hash==='#little-readers'||hash==='#about'||hash==='#submissions'){
      if(pane.inert){pending=hash;el('wish').click();return;}
-     if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else showCart(false);
+     if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else if(hash==='#little-readers')showInformation('readers','readers-title');else if(hash==='#about')showInformation('about','about-title');else if(hash==='#submissions')showInformation('submissions','submissions-title');else showCart(false);
    }else if(!pane.inert){browse(false,false,false);}
  }
  el('page').addEventListener('catalogue-ready',()=>{if(pending){pending=null;applyRoute();}});
@@ -1214,7 +1336,18 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  document.querySelectorAll('[data-open-account]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate('#account');}));
  el('account-form').addEventListener('submit',e=>{e.preventDefault();email=el('account-email').value.trim();try{sessionStorage.setItem('dandelion-demo-email',email);}catch(e){}el('account-email').value='';showAccount(false);});
  el('account-signout').addEventListener('click',()=>{email='';try{sessionStorage.removeItem('dandelion-demo-email');}catch(e){}showAccount(false);});
- refreshCartCount();refreshAccount();setFilter('all');if(location.hash.startsWith('#book-')||location.hash==='#preorder-cart'||location.hash==='#account')applyRoute();
+ function showInformation(view,title){show(view);el(title).focus({preventScroll:true});}
+ const menuToggle=el('about-toggle'), menuLinks=el('about-menu-links');
+ function closeMenu(){menuLinks.hidden=true;menuToggle.setAttribute('aria-expanded','false');}
+ menuToggle.addEventListener('click',()=>{const open=menuLinks.hidden;menuLinks.hidden=!open;menuToggle.setAttribute('aria-expanded',open?'true':'false');});
+ document.addEventListener('click',e=>{if(!e.target.closest('.about-menu'))closeMenu();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menuLinks.hidden){closeMenu();menuToggle.focus();}});
+ document.querySelectorAll('[data-page-route]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();closeMenu();navigate(a.getAttribute('href'));}));
+ document.querySelectorAll('[data-print-resource]').forEach(b=>b.addEventListener('click',()=>{
+   const resource=el(b.dataset.printResource);resource.classList.add('resource-printing');document.body.classList.add('printing-resource');
+   try{window.print();}finally{resource.classList.remove('resource-printing');document.body.classList.remove('printing-resource');}
+ }));
+ refreshCartCount();refreshAccount();setFilter('all');if(location.hash.startsWith('#book-')||['#preorder-cart','#account','#little-readers','#about','#submissions'].includes(location.hash))applyRoute();
 })();
 </script>
 </body>
