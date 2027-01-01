@@ -58,6 +58,7 @@ a.logo:hover .bloom{transform:rotate(25deg)}
 @media (prefers-reduced-motion:reduce){.fairy-home{display:none}}
 .eyebrow{margin:0;font-weight:500;font-size:clamp(13px,1.2vw,17px);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(50px,6.4vw,112px);line-height:.98;letter-spacing:-.04em;text-wrap:balance;text-shadow:0 0 40px rgba(65,103,242,.25)}
+.copy h1{width:fit-content;max-width:100%}
 h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px rgba(254,117,57,.3)}
 .lede{margin:0;font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.45;letter-spacing:.01em;max-width:30ch;color:var(--ink-soft)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 52px;margin-top:6px}
@@ -70,9 +71,9 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
 /* Publisher wordmark and catalogue, using the existing dusk palette. */
 .logo{gap:.22em;font-family:var(--display);font-size:clamp(23px,3vw,34px);font-weight:500;letter-spacing:-.045em;line-height:.95}
-.wordmark{display:flex;flex-direction:column;align-items:flex-start}
-.wordmark i{font-weight:400;font-size:.73em;letter-spacing:.025em}
-.logo .bloom{width:1em;height:1.35em}
+.wordmark{display:inline-flex;flex-direction:row;align-items:baseline;gap:.23em;white-space:nowrap}
+.wordmark i{font-weight:400;font-size:.96em;letter-spacing:-.015em}
+.logo .bloom{width:1.17em;height:1.45em;flex:none;margin-top:0}
 .onb-head .logo{font-size:clamp(22px,2.4vw,30px)}
 .catalogue-content{max-width:760px;margin:0 auto;padding:10px 24px 70px;text-align:center;position:relative}
 .catalogue-content h2{margin:0 0 24px;font-family:var(--display);font-size:clamp(48px,6vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
@@ -94,13 +95,13 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 @media(max-width:520px){.logo{font-size:24px}.onb-head .logo{font-size:23px}}
 /* onboarding */
 .onb{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(var(--ln),.25) transparent}
-.onb-head{display:flex;align-items:center;gap:18px;padding-block:22px 20px;border-bottom:1px solid var(--rule)}
+.onb-head{display:flex;align-items:center;gap:18px;flex:none;padding-block:22px 20px;border-bottom:1px solid var(--rule)}
 .onb-head .logo{font-size:30px}
 .back{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid rgba(var(--ln),.28);border-radius:999px;padding:10px 18px 10px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .back:hover{border-color:rgba(var(--ln),.6)}
 .onb-body{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-block:0 72px;text-align:center}
-.spot-area{width:100%;height:170px;position:relative;flex:none}
-#spot{position:absolute;left:50%;top:55%;width:1px;height:1px}
+.spot-area{width:100%;height:clamp(230px,28vh,285px);position:relative;flex:none}
+#spot{position:absolute;left:50%;top:88%;width:1px;height:1px}
 .step{width:100%;max-width:760px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:26px;animation:stepIn .6s cubic-bezier(.22,1,.36,1) both}
 @keyframes stepIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.step{animation:none}}
@@ -162,7 +163,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   .fairy-home{height:110px}
   .links{font-size:15px}
 }
-@media (max-width:520px){ .links a:not(.cta){display:none} .logo{font-size:30px} .sentence .big{white-space:normal} }
+@media (max-width:520px){ .links a:not(.cta){display:none} .logo,.onb-head .logo{font-size:clamp(19px,5.6vw,24px)} .onb-head{gap:12px;flex-wrap:wrap} .sentence .big{white-space:normal} }
 </style>
 <style>html{color-scheme:dark}body{margin:0;background:#0A1756}[hidden]{display:none!important}</style>
 </head>
@@ -184,12 +185,11 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
       </nav>
       <section class="copy">
         <div class="fairy-home" id="fairy-home" aria-hidden="true"></div>
-        <p class="eyebrow">Independent Children’s Press</p>
-        <h1>Little stories. <em>Endless wonder.</em></h1>
+        <h1 id="hero-tagline">Little stories. <em>Endless wonder.</em></h1>
         <p class="lede">Imaginative children’s books that spark curiosity, nurture kindness, and make the world feel a little more magical.</p>
         <div class="actions">
-          <button class="btn" id="wish" type="button">· Make a wish ·</button>
-          <a class="link" href="#catalogue-title" data-catalogue>See our books</a>
+          <button class="btn" id="wish" type="button">Explore our latest books</button>
+          <a class="link" href="#catalogue-title" data-catalogue>View our full catalogue</a>
         </div>
       </section>
     </div>
@@ -451,13 +451,13 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
   // One original, hand-drawn fairy silhouette. Wings, hair, limbs and
   // gestures are animated separately; all rendering stays on the 2D canvas.
-  const FAIRY_GATHER=650, FAIRY_APPROACH=3500;
+  const FAIRY_APPROACH=2850;
   const fairyRoutes=[], fairyDust=[];
   const smooth=u=>u*u*(3-2*u);
   const mix=(a,b,u)=>a+(b-a)*u;
   const pale='195,230,255',violet='213,190,255',fairyGlow=glowSprite('150,222,255'),fairyStar=starSprite('150,222,255');
   const trailStar=starSprite('222,230,255'),trailGlow=glowSprite('195,213,255');
-  const fairyHome=document.getElementById('fairy-home');
+  const fairyHome=document.getElementById('fairy-home'),fairyTagline=document.getElementById('hero-tagline');
   const fairySize=R=>clamp(R/250,.48,1.04);
   const fairNoise=(n)=>{const a=Math.sin(n*127.1+311.7)*43758.5453;return a-Math.floor(a);};
   function shape(fn,fill,stroke,width=.6){
@@ -476,7 +476,10 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   function fairyIdle(t,hx,hy,R){
     const sec=t/1000,r=fairyHome.getBoundingClientRect(),pr=page.getBoundingClientRect();
     const s=Math.min(fairySize(R),(r.height||120)/202);
-    const x=(r.width?r.left-pr.left+r.width*.5+W*sp(t):W*.23)+20*s+Math.sin(sec*.7)*3*s;
+    // Anchor to the actual heading's width rather than the wider copy column.
+    const title=fairyTagline.getBoundingClientRect();
+    const center=title.width?title.left-pr.left+title.width*.5+W*sp(t):r.width?r.left-pr.left+r.width*.43+W*sp(t):W*.21;
+    const x=center+12*s+Math.sin(sec*.7)*3*s;
     const y=(r.height?r.top-pr.top+r.height*.5:H*.23)+35*s+Math.sin(sec*1.35)*4*s;
     return {x,y,s,rot:.03+.035*Math.sin(sec*.8),reach:0,alpha:1,fly:0};
   }
@@ -641,75 +644,38 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     ctx.restore();
   }
-  // An ascending helix wraps around her body. Render front and rear strands
-  // separately so she appears inside the spiral, rather than under a sticker.
-  function drawSpell(f,t,q,front){
-    if(q<=0)return;const s=f.s,phase=t/1000*2.65,span=clamp(q*1.5,0,1),strength=smooth(clamp(q*3.1,0,1));
-    ctx.save();ctx.globalCompositeOperation=ADD;
-    // A widening coil climbs from below her feet, circles the waist and
-    // shoulders, and narrows above the wings into the night.
-    const coord=(u,noise=0,shift=0)=>{const a=u*Math.PI*5.45+phase+shift,r=s*(19+48*Math.sin(Math.PI*u)**.76);return {x:f.x+Math.cos(a)*r+noise,y:f.y+s*(96-218*u)+Math.sin(a)*s*15,z:Math.sin(a)}};
-    function ribbon(width,alpha,color,shift){
-      ctx.save();ctx.globalAlpha=alpha*strength*f.alpha;ctx.strokeStyle=color;ctx.lineWidth=width*s;ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.beginPath();let drawing=false;
-      for(let j=0;j<=250;j++){const u=j/250;if(u>span)break;const p=coord(u,0,shift);if((p.z>=0)!==front){drawing=false;continue;}if(!drawing){ctx.moveTo(p.x,p.y);drawing=true;}else ctx.lineTo(p.x,p.y);}
-      ctx.stroke();ctx.restore();
-    }
-    ribbon(11,front?.12:.07,'rgb(153,168,248)',0);
-    ribbon(5,front?.26:.13,'rgb(177,190,255)',0);
-    ribbon(1.7,front?.72:.37,'rgb(209,224,255)',0);
-    ribbon(.65,front?.39:.18,'rgb(224,225,255)',.14);
-    // Hundreds of tiny independent glints make the arc a strand of dust;
-    // irregular scatter, occasional starbursts and a soft loose second wisp.
-    for(let j=0;j<290;j++){
-      const u=j/289;if(u>span)break;const p=coord(u,(fairNoise(j+218)-.5)*3*s);if((p.z>=0)!==front)continue;
-      const a=strength*f.alpha*(front?1:.54)*(.25+.68*fairNoise(j+88))*(.45+.55*Math.sin(Math.PI*u));
-      ctx.globalAlpha=a;ctx.fillStyle='rgb('+((j%5===0)?violet:pale)+')';ctx.beginPath();ctx.arc(p.x,p.y,(.4+fairNoise(j+35)*1.0)*s,0,Math.PI*2);ctx.fill();
-      if(j%17===0){const r=(4+2*fairNoise(j+23))*s;ctx.drawImage(fairyGlow,p.x-r,p.y-r,2*r,2*r);if(j%34===0)ctx.drawImage(fairyStar,p.x-3*s,p.y-3*s,6*s,6*s);}
-    }
-    for(let j=0;j<230;j++){
-      const u=fairNoise(j+342);if(u>span)continue;const p=coord(u,(fairNoise(j+112)-.5)*27*s,(fairNoise(j+411)-.5)*.24);if((p.z>=0)!==front)continue;
-      const yy=p.y+(fairNoise(j+121)-.5)*19*s;
-      ctx.globalAlpha=strength*f.alpha*.57*(front?1:.57)*(.4+.6*Math.sin(t*.002+j)**2);
-      ctx.fillStyle='rgb('+pale+')';ctx.beginPath();ctx.arc(p.x,yy,(.31+fairNoise(j+8)*.48)*s,0,Math.PI*2);ctx.fill();
-    }
-    ctx.restore();
-  }
   function drawFairies(t,hx,hy,R){
     if(reduced){fairyDust.length=0;return;}
     drawFairyDust(t);
     if(sp(t)>.2||(wished&&!fairyCue))return;
-    let f=fairyIdle(t,hx,hy,R),spell=0;
+    let f=fairyIdle(t,hx,hy,R);
     if(fairyCue){
       const elapsed=t-fairyCue.start,from=fairyCue.from||f;
-      // Gathering magic before gliding. At the end of the flight the tip of
-      // her real drawn hand lands on the seed head, even as the stem sways.
-      const gather=smooth(clamp(elapsed/FAIRY_GATHER,0,1));
-      const q=clamp((elapsed-FAIRY_GATHER)/(FAIRY_APPROACH-FAIRY_GATHER),0,1),e=smooth(q);
+      // Start the glide immediately. Her hand meets the moving seed head.
+      const q=clamp(elapsed/FAIRY_APPROACH,0,1),e=smooth(q);
       const rot=mix(from.rot,.15,e),reach=mix(0,1,e),scale=mix(from.s,Math.max(from.s,fairySize(R)),e);
       const pose={x:0,y:0,s:scale,rot,reach},hand=handXY(pose);
       const tx=hx-R*.12-hand.x,ty=hy-R*.04-hand.y;
-      const ax=from.x,ay=from.y-5*from.s*Math.sin(Math.PI*gather),dx=tx-ax,u=1-e;
+      const ax=from.x,ay=from.y,dx=tx-ax,u=1-e;
       const p1x=W<860?Math.min(W-40,ax+W*.43):ax+.30*dx;
       const p2x=W<860?Math.min(W-48,tx+W*.27):tx-.23*dx;
       f={x:u**3*ax+3*u*u*e*p1x+3*u*e*e*p2x+e**3*tx,
         y:u**3*ay+3*u*u*e*(ay-R*.14)+3*u*e*e*(ty-R*.48)+e**3*ty,
         s:scale,rot,reach,fly:e,alpha:1};
-      spell=elapsed<FAIRY_GATHER?smooth(clamp(elapsed/FAIRY_GATHER,0,1)):Math.max(0,1-q*5);
       if(q===1&&!fairyCue.contact){fairyCue.contact=true;touchAt=t;fairyCue.touch=handXY(f);fairyCue.end={...f};burst(t);}
       if(fairyCue.contact){
         const z=clamp((t-touchAt)/1250,0,1),end=fairyCue.end;
-        f={...end,x:end.x-R*.40*smooth(z),y:end.y-R*.55*smooth(z),rot:end.rot-.12*z,reach:1-z,alpha:1-z,fly:1};spell=0;
+        f={...end,x:end.x-R*.40*smooth(z),y:end.y-R*.55*smooth(z),rot:end.rot-.12*z,reach:1-z,alpha:1-z,fly:1};
       }
     }
     const prev=fairyFlight[0],r=fairyRoutes[0]||(fairyRoutes[0]={emit:t});
     const hand=handXY(f);
-    if(prev&&fairyCue&&t-fairyCue.start>=FAIRY_GATHER&&(!fairyCue.contact||t===touchAt)){
+    if(prev&&fairyCue&&(!fairyCue.contact||t===touchAt)){
       emitFlightTrail(prev,f,t,r);
     }
     if(f.alpha>.03&&prev&&t-r.emit>45&&fairyDust.length<220){
       r.emit=t;const motion=Math.hypot(f.x-prev.x,f.y-prev.y);
-      if(motion>.25||spell>0){
+      if(motion>.25){
         const n=fairyCue?3:1;
         for(let j=0;j<n;j++)dustMote(f.x+f.s*(15+rnd(-14,28)),f.y+f.s*rnd(3,42),t,j,fairyCue?.8:.25);
         if(fairyCue&&!fairyCue.contact)dustMote(hand.x+rnd(-3,3),hand.y+rnd(-3,3),t,5,.9);
@@ -717,12 +683,12 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     fairyFlight[0]=f;
     if(f.alpha>.01){
-      drawSpell(f,t,spell,false);drawSilhouette(f,t);drawSpell(f,t,spell,true);
+      drawSilhouette(f,t);
       // A concentrated blue-white glow blooms inside her palm on command.
       const a=fairyCue?clamp((t-fairyCue.start)/700,0,1)*f.alpha:.30;
       ctx.save();ctx.globalCompositeOperation=ADD;
-      spr(fairyGlow,hand.x,hand.y,(12+spell*20)*f.s,a*.79);
-      spr(fairyStar,hand.x,hand.y,(8+spell*13)*f.s,a*.66);ctx.restore();ctx.globalAlpha=1;
+      spr(fairyGlow,hand.x,hand.y,12*f.s,a*.79);
+      spr(fairyStar,hand.x,hand.y,8*f.s,a*.66);ctx.restore();ctx.globalAlpha=1;
     }
     if(t-touchAt<500&&fairyCue?.touch){
       const u=clamp((t-touchAt)/500,0,1),p=fairyCue.touch;
@@ -942,18 +908,18 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
   }
 
-  // =================== the bloom mark beside "Clvr" ===================
-  // a full, simple seed head: a bright centre and many fine rays, no stem, no tips
+  // Single dandelion seed: delicate upward filaments and a sparkling hub.
   (function(){
-    const cx=18, cy=17, n=32;
-    // a short stem curving gently down and to the left
-    let s=`<path d="M${cx} ${cy+3} C ${cx+.5} ${cy+11}, ${cx-1.5} ${cy+17}, ${cx-5} ${cy+23}" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-    for(let i=0;i<n;i++){
-      const a=i/n*Math.PI*2-Math.PI/2, r=i%2?12:13.4, x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r, x0=cx+Math.cos(a)*3.6, y0=cy+Math.sin(a)*3.6;
-      s+=`<line x1="${x0.toFixed(2)}" y1="${y0.toFixed(2)}" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="currentColor" stroke-width="${i%2?'.7':'.9'}" stroke-opacity="${i%2?'.75':'1'}" stroke-linecap="round"/>`;
-    }
-    s+=`<circle cx="${cx}" cy="${cy}" r="2.8" fill="currentColor"/>`;
-    document.querySelectorAll('svg.bloom').forEach(svg=>{ svg.setAttribute('viewBox','2 1 32 40'); svg.innerHTML=s; });
+    const cx=20,cy=16;
+    let s='<g fill="none" stroke="currentColor" stroke-linecap="round">';
+    s+='<path d="M20 16 Q21 28 16.7 41" stroke-width=".95" stroke-opacity=".85"/>';
+    const tips=[[2,10],[3,4],[8,2],[13,1],[19,0.6],[25,1.3],[31,2],[37,5],[39,10],[33,8],[28,6],[12,7],[7,10]];
+    tips.forEach(([x,y],i)=>{
+      const mx=20+(x-20)*.50, my=16+(y-16)*.59;
+      s+=`<path d="M20 16 Q${mx.toFixed(2)} ${(my-1.6).toFixed(2)} ${x} ${y}" stroke-width="${i%3===0?.85:.56}" stroke-opacity="${i%2?.72:.94}"/>`;
+    });
+    s+='</g><g class="tip"><circle cx="20" cy="16" r="3.9" fill="#fedbb2" opacity=".21"/><path d="M20 9.8 Q20.65 15.35 26.2 16 Q20.65 16.65 20 22.2 Q19.35 16.65 13.8 16 Q19.35 15.35 20 9.8Z" fill="#ffb775" opacity=".9"/><path d="M20 11.6 L20.7 15.3 L24.4 16 L20.7 16.7 L20 20.4 L19.3 16.7 L15.6 16 L19.3 15.3Z" fill="#fffdf3"/><circle cx="20" cy="16" r="1.25" fill="#fff"/></g>';
+    document.querySelectorAll('svg.bloom').forEach(svg=>{svg.setAttribute('viewBox','0 -1 40 44');svg.innerHTML=s;});
   })();
 
   document.getElementById('back').addEventListener('click',goBack);
