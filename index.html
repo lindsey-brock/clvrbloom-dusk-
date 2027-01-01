@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ClvrBloom, a brand and web studio. Every great brand starts as a wish.">
-<title>ClvrBloom Ultramarine Dusk</title>
+<meta name="description" content="Dandelion Seed Press — an independent publishing press.">
+<title>Dandelion Seed Press — Ultramarine Dusk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Grenze+Gotisch:wght@700;800&family=Jost:wght@300;400;500;600&display=swap">
 <style>
@@ -65,6 +65,17 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 .link:hover{color:var(--gold);border-color:var(--gold)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
+/* Publisher wordmark and catalogue, using the existing dusk palette. */
+.logo{gap:.22em;font-family:var(--display);font-size:clamp(23px,3vw,34px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start}
+.wordmark i{font-weight:400;font-size:.73em;letter-spacing:.025em}
+.logo .bloom{width:1em;height:1.35em}
+.onb-head .logo{font-size:clamp(22px,2.4vw,30px)}
+.catalogue-content{max-width:760px;margin:0 auto;padding:10px 24px 70px;text-align:center;position:relative}
+.catalogue-content h2{margin:0 0 24px;font-family:var(--display);font-size:clamp(48px,6vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
+.catalogue-content p{margin:0 auto;max-width:36ch;color:var(--ink-soft);font-weight:300;font-size:clamp(17px,2vw,22px);line-height:1.5}
+.catalogue-content h2:focus{outline:none}
+@media(max-width:520px){.logo{font-size:24px}.onb-head .logo{font-size:23px}}
 /* onboarding */
 .onb{display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(var(--ln),.25) transparent}
 .onb-head{display:flex;align-items:center;gap:18px;padding-block:22px 20px;border-bottom:1px solid var(--rule)}
@@ -146,21 +157,21 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
     <div class="pane hero gutter" id="hero">
       <nav aria-label="Main">
-        <a class="logo" href="#" aria-label="ClvrBloom"><span aria-hidden="true">Clvr</span><svg class="bloom" aria-hidden="true"></svg></a>
+        <a class="logo" href="#" aria-label="Dandelion Seed Press"><span class="wordmark" aria-hidden="true">Dandelion <i>Seed Press</i></span><svg class="bloom" aria-hidden="true"></svg></a>
         <div class="links">
-          <a href="#">Work</a>
+          <a href="#catalogue-title" data-catalogue>Books</a>
           <a href="#">About</a>
           <a href="#">Approach</a>
-          <a class="cta" href="#">Start a project →</a>
+          <a class="cta" href="#catalogue-title" data-catalogue>Discover our books →</a>
         </div>
       </nav>
       <section class="copy">
-        <p class="eyebrow">Brand + Web Studio</p>
+        <p class="eyebrow">Independent Children’s Press</p>
         <h1>Beautiful ideas <em>going places.</em></h1>
-        <p class="lede">Every great brand starts as a wish. Make yours, and we'll help it grow into something people remember.</p>
+        <p class="lede">Every great story starts as a wish. Discover little stories with big imaginations.</p>
         <div class="actions">
           <button class="btn" id="wish" type="button">· Make a wish ·</button>
-          <a class="link" href="#">See our work</a>
+          <a class="link" href="#catalogue-title" data-catalogue>See our books</a>
         </div>
       </section>
     </div>
@@ -171,14 +182,13 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8L10 13"/></svg>
           Back
         </button>
-        <span class="logo" role="img" aria-label="ClvrBloom"><span aria-hidden="true">Clvr</span><svg class="bloom" aria-hidden="true"></svg></span>
+        <span class="logo" role="img" aria-label="Dandelion Seed Press"><span class="wordmark" aria-hidden="true">Dandelion <i>Seed Press</i></span><svg class="bloom" aria-hidden="true"></svg></span>
       </div>
       <section class="onb-body gutter">
         <div class="spot-area" aria-hidden="true"><div id="spot"></div></div>
-        <div id="stepHost" style="width:100%;display:flex;justify-content:center"></div>
-        <div class="progress">
-          <span id="stepNum">Step 1 of 4</span>
-          <div class="bar" role="progressbar" aria-label="Onboarding progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="pbar"><div id="bar"></div></div>
+        <div class="catalogue-content">
+          <h2 tabindex="-1" id="catalogue-title">Our books</h2>
+          <p>Our catalogue is taking shape. Check back soon to discover our first titles.</p>
         </div>
       </section>
     </div>
@@ -240,6 +250,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
   let W=0,H=0,dpr=1,G={}, t0=performance.now(), last=t0, gust=0, mx=null;
   let free=[], dust=[], pending=[], wished=false, nextAmbient=6500, busy=false, landing=null;
+  let fairyCue=null, touchAt=-Infinity, fairyFlight=[];
   // the head opens slowly on a stem that is already there, as in the original
   const SWELL=0;
   let swellAt=-1e9, explodeAt=reduced?-1e9:300, swellFrom=1, exploded=true;
@@ -325,14 +336,17 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
   function makeWish(){
     if(busy) return; busy=true;
-    const t=tNow(); landing=measureLanding(); burst(t);
-    const delay=reduced?0:1300;
-    setTimeout(()=>{ slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; render(); },delay);
-    setTimeout(()=>{ show(heroPane,false); busy=false; const b=document.getElementById('role'); if(b) try{b.focus({preventScroll:true});}catch(e){} },delay+DUR+60);
+    const t=tNow(); landing=measureLanding();
+    wishBtn.disabled=true;
+    fairyCue=reduced?null:{start:t,from:fairyFlight[0]||null,contact:false};
+    if(reduced) burst(t);
+    const delay=reduced?0:1050+1300;
+    setTimeout(()=>{ if(!wished) burst(tNow()); slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; },delay);
+    setTimeout(()=>{ show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){} },delay+DUR+60);
   }
   function goBack(){
     if(busy) return; busy=true; show(heroPane,true);
-    setTimeout(()=>{ const t=tNow(); slide(0,t); regrow(t+500); track.style.transform='translateX(0)'; },30);
+    setTimeout(()=>{ const t=tNow(); slide(0,t); fairyCue=null; touchAt=-Infinity; regrow(t+500); track.style.transform='translateX(0)'; },30);
     setTimeout(()=>{ show(onbPane,false); busy=false; try{wishBtn.focus({preventScroll:true});}catch(e){} },DUR+120);
   }
 
@@ -406,6 +420,68 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
       spr(FLY[f.c],f.x,f.y,f.s*(.7+.3*b),b);
     }
     ctx.globalCompositeOperation='source-over'; ctx.globalAlpha=1;
+  }
+
+  // Three delicate, winged fairies orbit the existing bloom. The lead fairy
+  // is steered so the wand tip reaches the centre before the seed burst.
+  function fairyPose(i,t,hx,hy,R){
+    const a=t/3000*(i===1?-1:1)+i*2.15, pulse=.5+.5*Math.sin(t/1550+i*2.8);
+    const radius=R*(1.03+.29*pulse), x=hx+Math.cos(a)*radius, y=hy+Math.sin(a)*radius*.76;
+    const size=clamp(R*(i===0?.19:.14),22,49);
+    return {x:clamp(x,size,W-size),y:clamp(y,size,H-size),size,angle:Math.atan2(hy-y,hx-x),alpha:i===0?1:.86};
+  }
+  function drawFairy(f,t,i,casting){
+    const {x,y,size,angle,alpha}=f, scale=size/40;
+    const beat=reduced?.7:.55+.45*Math.sin(t*.028+i*1.7);
+    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.globalAlpha=alpha;
+    ctx.shadowColor='rgba(255,215,140,.55)';ctx.shadowBlur=4;
+    // A small, upright storybook fairy: four translucent wings, hair,
+    // a petal-shaped dress, two legs, and a wand aimed at the bloom.
+    ctx.save();ctx.scale(beat,1);
+    ctx.fillStyle='rgba(244,228,255,.21)';ctx.strokeStyle='rgba(255,239,210,.88)';ctx.lineWidth=.85;
+    for(const sx of [-1,1]){
+      ctx.beginPath();ctx.moveTo(0,-2);ctx.bezierCurveTo(sx*7,-20,sx*25,-29,sx*26,-15);ctx.bezierCurveTo(sx*27,-3,sx*7,3,0,-2);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(sx*14,-2,sx*23,8,sx*16,15);ctx.bezierCurveTo(sx*8,18,sx*3,5,0,0);ctx.fill();ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,-2);ctx.quadraticCurveTo(sx*12,-8,sx*24,-19);ctx.strokeStyle='rgba(255,239,210,.45)';ctx.stroke();ctx.strokeStyle='rgba(255,239,210,.88)';
+    }
+    ctx.restore();ctx.shadowBlur=1;
+    // silhouette and fine cream highlights
+    ctx.fillStyle='#FCEBD6';ctx.beginPath();ctx.arc(0,-12,4.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#D6B0A0';ctx.beginPath();ctx.arc(-3,-15,2.4,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#FCEBD6';ctx.beginPath();ctx.moveTo(-2,-7);ctx.quadraticCurveTo(-5,-1,-3,3);ctx.quadraticCurveTo(-5,7,-9,12);ctx.quadraticCurveTo(-3,10,0,13);ctx.quadraticCurveTo(3,10,8,11);ctx.quadraticCurveTo(4,5,3,2);ctx.lineTo(2,-7);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#FCEBD6';ctx.lineCap='round';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(-2,11);ctx.lineTo(-4,20);ctx.lineTo(-2,22);ctx.moveTo(3,11);ctx.lineTo(5,19);ctx.lineTo(7,20);ctx.moveTo(-2,-5);ctx.lineTo(-8,2);ctx.stroke();
+    // The hand and wand follow the target independently of the upright body.
+    const wx=Math.cos(angle),wy=Math.sin(angle),hx=wx*13,hy=wy*13;
+    ctx.beginPath();ctx.moveTo(2,-5);ctx.lineTo(wx*7,wy*7-4);ctx.lineTo(hx,hy);ctx.stroke();
+    ctx.strokeStyle='#FFD996';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(wx*31,wy*31);ctx.stroke();
+    ctx.translate(wx*31,wy*31);ctx.fillStyle=casting?'#FFFFFF':'#FFE0A6';ctx.shadowBlur=casting?17:5;
+    ctx.beginPath();ctx.moveTo(0,-3.3);ctx.lineTo(1,-1);ctx.lineTo(4,0);ctx.lineTo(1,1);ctx.lineTo(0,3.3);ctx.lineTo(-1,1);ctx.lineTo(-4,0);ctx.lineTo(-1,-1);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+  function drawFairies(t,hx,hy,R){
+    if(reduced || sp(t)>.2 || (wished&&!fairyCue)) return;
+    for(let i=0;i<3;i++){
+      let f=fairyPose(i,t,hx,hy,R);
+      if(fairyCue){
+        const q=clamp((t-fairyCue.start)/1050,0,1);
+        if(i===0){
+          const from=fairyCue.from||f, a=-.58, size=clamp(R*.23,30,58), reach=31*size/40;
+          const tx=hx-Math.cos(a)*reach, ty=hy-Math.sin(a)*reach, e=ease3(q);
+          f={x:from.x+(tx-from.x)*e,y:from.y+(ty-from.y)*e-Math.sin(Math.PI*q)*R*.25,size:from.size+(size-from.size)*e,angle:Math.atan2(hy-(from.y+(ty-from.y)*e-Math.sin(Math.PI*q)*R*.25),hx-(from.x+(tx-from.x)*e)),alpha:1};
+          if(q===1&&!fairyCue.contact){fairyCue.contact=true;touchAt=t;burst(t);}
+          if(fairyCue.contact){const z=clamp((t-touchAt)/900,0,1);f.x+=Math.cos(a+Math.PI)*R*.95*z;f.y-=R*.6*z;f.alpha=1-z;}
+        }else if(fairyCue.contact){const z=clamp((t-touchAt)/700,0,1);f.x+=(f.x-hx)*z;f.y+=(f.y-hy)*z;f.alpha*=1-z;}
+      }
+      fairyFlight[i]=f;
+      if(f.alpha>.01) drawFairy(f,t,i,!!(fairyCue&&i===0));
+    }
+    if(t-touchAt<500){
+      const u=clamp((t-touchAt)/500,0,1);
+      ctx.save();ctx.globalCompositeOperation=ADD;
+      spr(STAR[6],hx,hy,R*(.22+.5*u),1-u);
+      ctx.restore();ctx.globalAlpha=1;
+    }
   }
 
   // ---------- frame ----------
@@ -538,6 +614,8 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     drawGrass(grassFront,t,g);
     drawFlies(2,t,dt,g);
 
+    drawFairies(t,hx,hy,R);
+
     // detach, regrow, ambient drift
     if(pending.length){const keep=[]; for(const q of pending){ if(t>=q.at) detach(q.i,t,hx,hy,q.kind); else keep.push(q);} pending=keep;}
     for(const s of seeds) if(s.gone && t>=s.regrow){ s.gone=false; s.born=t; }
@@ -632,185 +710,10 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     document.querySelectorAll('svg.bloom').forEach(svg=>{ svg.setAttribute('viewBox','2 1 32 40'); svg.innerHTML=s; });
   })();
 
-  // =================== the wish journey ===================
-  const ROLES=[
-    ['Food & hospitality',['Restaurant owner','Café owner','Baker','Chef','Caterer','Hotelier','B&B host','Winemaker','Brewer']],
-    ['Retail & e-commerce',['Shop owner','Online store owner','Boutique owner','Florist','Jewellery designer','Fashion designer']],
-    ['Health & wellness',['Therapist','Physiotherapist','Dentist','Doctor in private practice','Midwife','Nutritionist','Yoga teacher','Personal trainer']],
-    ['Beauty',['Hair stylist','Makeup artist','Nail technician','Esthetician','Spa owner']],
-    ['Creative',['Photographer','Illustrator','Artist','Graphic designer','Musician','Writer','Filmmaker']],
-    ['Professional services',['Lawyer','Accountant','Consultant','Architect','Financial advisor','Real estate agent','Translator']],
-    ['Trades & home',['Electrician','Plumber','Builder','Carpenter','Interior designer','Landscaper','Cleaning business owner']],
-    ['Education & coaching',['Tutor','Coach','Course creator','Language teacher','Childcare provider']],
-    ['Tech & startups',['Startup founder','Software developer','IT consultant','App maker']],
-    ['Land & makers',['Farmer','Artisan','Ceramicist','Woodworker','Beekeeper']],
-    ['Community & events',['Nonprofit director','Community organiser','Event planner','Wedding planner']],
-    ['Something else',["Other — I'll describe it"]]
-  ];
-  const GOALS=[['name','A name people remember'],['identity','A logo & visual identity'],['website','A website that brings in customers'],['shop','An online shop'],['bookings','Online bookings'],['rebrand','A fresh new look'],['social','Social media that looks the part'],['print','Print & packaging'],['other','Something else']];
-  // starting prices in US dollars; edit here to change the package
-  const PRICES={name:['Naming',1500],identity:['Logo & visual identity',3500],website:['Website design & build',7000],shop:['Online shop',5000],bookings:['Online bookings',3500],rebrand:['Brand refresh',3500],social:['Social media kit',1000],print:['Print & packaging design',3500]};
-  const ORDER=['name','identity','website','shop','bookings','rebrand','social','print'];
-  const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-  const S={step:1,role:'',biz:'',noName:false,goals:[],goalOther:'',talk:false,planted:false,booked:false,callDay:'',callTime:''};
-  const host=document.getElementById('stepHost');
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const el=html=>{const tp=document.createElement('template'); tp.innerHTML=html.trim(); return tp.content.firstElementChild;};
-  const art=r=>/^[aeiou]/i.test(r)?'an':'a';
-  const CHEV='<svg width="22" height="22" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink)"><path d="M7 11L14 18L21 11"/></svg>';
-  const TICK='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L5.5 10.5L11.5 3.5"/></svg>';
+  document.getElementById('back').addEventListener('click',goBack);
+  // Catalogue links use the same wand-triggered transition.
+  document.querySelectorAll('[data-catalogue]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); makeWish(); }));
 
-  function render(){
-    host.innerHTML='';
-    host.appendChild([null,step1,step2,step3,step4][S.step]());
-    document.getElementById('stepNum').textContent='Step '+S.step+' of 4';
-    document.getElementById('bar').style.width=S.step*25+'%';
-    document.getElementById('pbar').setAttribute('aria-valuenow',S.step);
-  }
-  function go(step){ S.step=step; render(); onbPane.scrollTop=0; }
-
-  function step1(){
-    const n=el(`<div class="step">
-      <p class="eyebrow">Let's plant your wish</p>
-      <div class="sentence">
-        <span class="big" id="role-label">I am <span id="art">${art(S.role)}</span></span>
-        <div class="select" id="sel">
-          <button type="button" id="role" class="pick" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="role-label role"><span class="pick-text">${esc(S.role||'choose what you do')}</span>${CHEV}</button>
-          <div class="pop" id="pop" hidden>
-            <div class="pop-search"><label for="role-search" class="sr">Search roles</label><input id="role-search" class="field" type="text" placeholder="Search roles…" autocomplete="off"></div>
-            <div class="list" role="listbox" aria-label="Roles" id="role-list"></div>
-          </div>
-        </div>
-      </div>
-      <p class="sub">Pick the closest fit. We'll shape everything that follows around it, and you can change it whenever you like.</p>
-      <button type="button" class="primary" id="next" ${S.role?'':'disabled'}>Continue</button>
-    </div>`);
-    const btn=n.querySelector('#role'), pop=n.querySelector('#pop'), search=n.querySelector('#role-search'), list=n.querySelector('#role-list');
-    const open=v=>{ pop.hidden=!v; btn.setAttribute('aria-expanded',String(v)); if(v){ search.value=''; fill(''); setTimeout(()=>{try{search.focus({preventScroll:true});}catch(e){}},30);} };
-    const fill=q=>{
-      q=q.trim().toLowerCase(); list.innerHTML=''; let groups=0;
-      for(const [gname,items] of ROLES){
-        const its=items.filter(x=>gname==='Something else'||!q||x.toLowerCase().includes(q)||gname.toLowerCase().includes(q));
-        if(!its.length) continue; groups++;
-        const grp=el(`<div role="group" aria-label="${esc(gname)}"><div class="glabel" aria-hidden="true">${esc(gname)}</div></div>`);
-        for(const x of its){
-          const o=el(`<button type="button" role="option" class="opt${x===S.role?' sel':''}" aria-selected="${x===S.role}">${esc(x)}</button>`);
-          o.addEventListener('click',()=>{ S.role=x; open(false); n.querySelector('.pick-text').textContent=x; n.querySelector('#art').textContent=art(x); n.querySelector('#next').disabled=false; btn.focus(); });
-          grp.appendChild(o);
-        }
-        list.appendChild(grp);
-      }
-      if(q && groups===1) list.prepend(el('<p class="nomatch">No exact match. Pick Other and tell us in your own words.</p>'));
-    };
-    btn.addEventListener('click',()=>open(pop.hidden));
-    search.addEventListener('input',()=>fill(search.value));
-    n.querySelector('#sel').addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pop.hidden){ open(false); btn.focus(); } });
-    n.querySelector('#next').addEventListener('click',()=>{ go(2); setTimeout(()=>{const b=document.getElementById('biz'); if(b&&!S.noName) try{b.focus({preventScroll:true});}catch(e){}},80); });
-    return n;
-  }
-  document.addEventListener('pointerdown',e=>{ const pop=document.getElementById('pop'); if(pop&&!pop.hidden&&!e.target.closest('#sel')){ pop.hidden=true; document.getElementById('role').setAttribute('aria-expanded','false'); } });
-
-  function step2(){
-    const n=el(`<div class="step">
-      <p class="eyebrow">Give your wish a name</p>
-      <div class="sentence">
-        <label for="biz" class="big">My business is called</label>
-        <input id="biz" class="line" type="text" placeholder="its name" autocomplete="organization" value="${esc(S.biz)}" ${S.noName?'disabled':''}>
-      </div>
-      <p class="sub">Write it the way you'd want to see it on a sign.</p>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
-        <p class="note">Still deciding? That's exactly what we're here for.</p>
-        <label class="check"><input type="checkbox" id="noname" ${S.noName?'checked':''}> I don't have a name yet. Help me find one.</label>
-      </div>
-      <button type="button" class="primary" id="next">Continue</button>
-    </div>`);
-    const biz=n.querySelector('#biz'), nb=n.querySelector('#noname'), next=n.querySelector('#next');
-    const sync=()=>{ next.disabled=!(S.noName||S.biz.trim()); biz.disabled=S.noName; };
-    biz.addEventListener('input',()=>{ S.biz=biz.value; sync(); });
-    nb.addEventListener('change',()=>{ S.noName=nb.checked; sync(); });
-    next.addEventListener('click',()=>{ if(S.noName && !S.goals.includes('name')) S.goals.push('name'); go(3); });
-    sync(); return n;
-  }
-
-  function step3(){
-    const n=el(`<div class="step" style="max-width:860px">
-      <p class="eyebrow">Make your wish</p>
-      <h2 class="big" id="goals-label">I'm wishing for<em>…</em></h2>
-      <div class="chips" role="group" aria-labelledby="goals-label" id="chips"></div>
-      <div class="other" id="other" hidden><label for="goal-other">Tell us about it</label><input id="goal-other" class="field" type="text" placeholder="A few words are plenty" value="${esc(S.goalOther)}"></div>
-      <p class="note">Choose as many as you like. Wishes are allowed to grow.</p>
-      <button type="button" class="primary" id="next">Continue</button>
-    </div>`);
-    const chips=n.querySelector('#chips'), other=n.querySelector('#other'), next=n.querySelector('#next');
-    const sync=()=>{ other.hidden=!S.goals.includes('other'); next.disabled=!S.goals.length; };
-    for(const [id,label] of GOALS){
-      const c=el(`<button type="button" class="chip" aria-pressed="${S.goals.includes(id)}"><span class="tick">${S.goals.includes(id)?TICK:''}</span>${esc(label)}</button>`);
-      c.addEventListener('click',()=>{ const i=S.goals.indexOf(id); if(i<0) S.goals.push(id); else S.goals.splice(i,1);
-        const on=S.goals.includes(id); c.setAttribute('aria-pressed',on); c.querySelector('.tick').innerHTML=on?TICK:''; sync(); });
-      chips.appendChild(c);
-    }
-    n.querySelector('#goal-other').addEventListener('input',e=>{ S.goalOther=e.target.value; });
-    next.addEventListener('click',()=>{ S.talk=false; S.planted=false; S.booked=false; go(4); });
-    sync(); return n;
-  }
-
-  function step4(){
-    const hasOther=S.goals.includes('other'), needCall=hasOther||S.talk;
-    if(!needCall && !S.planted){
-      const items=ORDER.filter(id=>S.goals.includes(id)).map(id=>PRICES[id]);
-      const sub=items.reduce((a,b)=>a+b[1],0), disc=items.length>=3?Math.round(sub*.1/50)*50:0;
-      const forName=S.biz.trim()&&!S.noName?', '+esc(S.biz.trim()):'';
-      const n=el(`<div class="step" style="gap:18px">
-        <p class="eyebrow">Your wish, gathered up</p>
-        <h2 class="big">Here's your package${forName}<em>.</em></h2>
-        <div class="card">
-          <ul>${items.map(([l,p])=>`<li><span>${esc(l)}</span><span class="price">${fmt(p)}</span></li>`).join('')}</ul>
-          ${disc?`<div class="saving"><span>Bundle saving, 10% for three or more</span><span>−${fmt(disc)}</span></div>`:''}
-          <div class="total"><span>Starting from</span><span>${fmt(sub-disc)}</span></div>
-          <p class="fine">Final pricing is confirmed after a short kickoff call. Taxes not included.</p>
-        </div>
-        <div class="row"><button type="button" class="primary" id="plant">Plant this wish</button><button type="button" class="textlink" id="talk">I'd rather talk it through first</button></div>
-      </div>`);
-      n.querySelector('#plant').addEventListener('click',()=>{ S.planted=true; render(); });
-      n.querySelector('#talk').addEventListener('click',()=>{ S.talk=true; render(); });
-      return n;
-    }
-    if(!needCall) return el(`<div class="step" style="gap:18px">
-      <p class="eyebrow">Wish received</p>
-      <h2 class="big">Your wish is planted<em>.</em></h2>
-      <p class="sub" style="max-width:480px">We'll be in touch within [RESPONSE TIME] with a kickoff date and everything you need to get growing.</p>
-    </div>`);
-    if(S.booked) return el(`<div class="step" style="gap:18px">
-      <p class="eyebrow">See you soon</p>
-      <h2 class="big">You're booked for <em>${esc(S.callDay)} at ${esc(S.callTime)}</em>.</h2>
-      <p class="sub" style="max-width:480px">A calendar invite is on its way. Bring your wish, and any half-formed ideas. Those are often the best ones.</p>
-    </div>`);
-    const days=[], d=new Date(); while(days.length<5){ d.setDate(d.getDate()+1); if(d.getDay()!==0&&d.getDay()!==6) days.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})); }
-    const n=el(`<div class="step" style="gap:16px">
-      <p class="eyebrow">Let's talk it through</p>
-      <h2 class="big">Your wish deserves a conversation<em>.</em></h2>
-      <p class="sub" style="max-width:520px">Some wishes are best shaped together. Book a free 30-minute discovery call and we'll build a package around exactly what you need.</p>
-      ${hasOther&&S.goalOther.trim()?`<p class="note" style="max-width:520px">“${esc(S.goalOther.trim())}”</p>`:''}
-      <div class="chips" role="group" aria-label="Choose a day" id="days"></div>
-      <div class="chips" role="group" aria-label="Choose a time" id="times"></div>
-      <p class="fine">Times are shown in your time zone.</p>
-      <div class="row"><button type="button" class="primary" id="book" ${S.callDay&&S.callTime?'':'disabled'}>Book my call</button>
-      ${hasOther?'':'<button type="button" class="textlink" id="pkg">Back to my package</button>'}</div>
-    </div>`);
-    const mk=(host,vals,key)=>vals.forEach(v=>{ const c=el(`<button type="button" class="chip" aria-pressed="${S[key]===v}">${esc(v)}</button>`);
-      c.addEventListener('click',()=>{ S[key]=v; host.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false')); c.setAttribute('aria-pressed','true'); n.querySelector('#book').disabled=!(S.callDay&&S.callTime); }); host.appendChild(c); });
-    mk(n.querySelector('#days'),days,'callDay'); mk(n.querySelector('#times'),['09:30','11:00','14:30','16:00'],'callTime');
-    n.querySelector('#book').addEventListener('click',()=>{ S.booked=true; render(); });
-    const pk=n.querySelector('#pkg'); if(pk) pk.addEventListener('click',()=>{ S.talk=false; render(); });
-    return n;
-  }
-
-  document.getElementById('back').addEventListener('click',()=>{
-    if(S.step>1){ S.talk=false; S.planted=false; S.booked=false; go(S.step-1); }
-    else goBack();
-  });
-
-  render();
   resize();
   let rz; if(window.ResizeObserver) new ResizeObserver(()=>{clearTimeout(rz); rz=setTimeout(resize,120);}).observe(page);
   requestAnimationFrame(frame);
