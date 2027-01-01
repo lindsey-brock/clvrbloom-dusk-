@@ -307,6 +307,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  body.printing-resource .resource-copy p,body.printing-resource .resource-copy li{font-size:13pt;line-height:1.5}
 }
 </style>
+<style>.onb[data-direct-entry] .spot-area{height:clamp(35px,6vh,70px)}</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -576,7 +577,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   const SWELL=0;
   let swellAt=-1e9, explodeAt=reduced?-1e9:300, swellFrom=1, exploded=true;
   for(const s of seeds) s.born=explodeAt;
-  let slideFrom=0, slideTo=null, slideT0=0;
+  let slideFrom=0, slideTo=null, slideT0=0, navEpoch=0, directEntry=false;
   let stars=[], flies=[], grassBack=[], grassFront=[];
 
   function makeGrass(n,lo,hi,col){
@@ -659,22 +660,46 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
   }
   function show(el,on){ el.style.visibility=on?'visible':'hidden'; el.setAttribute('aria-hidden',on?'false':'true'); el.inert=!on; }
 
+  // Non-catalogue destinations are ordinary navigation, never a wish sequence.
+  function jump(to){
+    slideFrom=slideTo=to;slideT0=tNow();
+    track.style.transition='none';
+    track.style.transform=to===1?'translateX(-50%)':'translateX(0)';
+    void track.offsetWidth;
+    track.style.transition='';
+  }
+  function clearWishEffects(){
+    fairyCue=null;touchAt=-Infinity;fairyDust.length=0;fairyRoutes.length=0;fairyFlight=[];
+    free=[];dust=[];pending=[];landing=null;
+  }
+  function openDirect(){
+    if(slideTo===1&&!busy)return;
+    ++navEpoch;busy=false;directEntry=true;wishBtn.disabled=false;onbPane.setAttribute('data-direct-entry','true');
+    clearWishEffects();wished=true;
+    onbPane.scrollTop=0;show(onbPane,true);show(heroPane,false);jump(1);
+  }
+  page.addEventListener('navigate-direct',openDirect);
   function makeWish(){
     if(busy) return;
     if(slideTo===1){onbPane.scrollTop=0;return;}
+    const epoch=++navEpoch;directEntry=false;onbPane.removeAttribute?.('data-direct-entry');
     busy=true;onbPane.scrollTop=0;
     const t=tNow(); landing=measureLanding();
     wishBtn.disabled=true;
     fairyCue=reduced?null:{start:t,from:fairyFlight[0]||null,contact:false};
     if(reduced) burst(t);
     const delay=reduced?0:FAIRY_APPROACH+1300;
-    setTimeout(()=>{ if(!wished) burst(tNow()); slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; },delay);
-    setTimeout(()=>{ show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){}; page.dispatchEvent?.(new Event('catalogue-ready')); },delay+DUR+60);
+    setTimeout(()=>{ if(epoch!==navEpoch)return; if(!wished) burst(tNow()); slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; },delay);
+    setTimeout(()=>{ if(epoch!==navEpoch)return; show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){}; page.dispatchEvent?.(new Event('catalogue-ready')); },delay+DUR+60);
   }
   function goBack(){
-    if(busy||slideTo!==1) return; busy=true; show(heroPane,true);
-    setTimeout(()=>{ const t=tNow(); slide(0,t); fairyCue=null; touchAt=-Infinity; fairyDust.length=0; fairyRoutes.length=0; fairyFlight=[]; regrow(t+500); track.style.transform='translateX(0)'; },30);
-    setTimeout(()=>{ show(onbPane,false); busy=false; try{wishBtn.focus({preventScroll:true});}catch(e){} },DUR+120);
+    if(directEntry||busy){
+      ++navEpoch;busy=false;directEntry=false;wishBtn.disabled=false;onbPane.removeAttribute?.('data-direct-entry');clearWishEffects();regrow(tNow()-3000);
+      show(heroPane,true);show(onbPane,false);jump(0);try{wishBtn.focus({preventScroll:true});}catch(e){};return;
+    }
+    if(slideTo!==1) return;const epoch=++navEpoch;busy=true;show(heroPane,true);
+    setTimeout(()=>{ if(epoch!==navEpoch)return;const t=tNow(); slide(0,t); fairyCue=null; touchAt=-Infinity; fairyDust.length=0; fairyRoutes.length=0; fairyFlight=[]; regrow(t+500); track.style.transform='translateX(0)'; },30);
+    setTimeout(()=>{ if(epoch!==navEpoch)return;show(onbPane,false); busy=false; try{wishBtn.focus({preventScroll:true});}catch(e){} },DUR+120);
   }
 
   // ---------- flower behaviour ----------
@@ -1248,7 +1273,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
    return [slug,{slug,format,synopsis,card,title:card.querySelector('h3').textContent,author:card.querySelector('.author')?.textContent||'',collection:card.closest('ul').getAttribute('aria-label'),cover:card.querySelector('.book-cover')}];
  }));
  const key='dandelion-preorder-preview-v1';
- let cart=new Set(), active=null, shelfScroll=0, pending=null, filter='all', email='';
+ let cart=new Set(), active=null, shelfScroll=0, filter='all', email='';
  try{email=sessionStorage.getItem('dandelion-demo-email')||'';}catch(e){}
  try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))cart=new Set(saved.filter(id=>books.has(id)));}catch(e){}
  const el=id=>document.getElementById(id);
@@ -1303,16 +1328,15 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  document.querySelectorAll('[data-browse-books]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();browse(true,true);}));
  el('add-preorder').addEventListener('click',()=>{if(!active||cart.has(active))return;cart.add(active);saveCart();bookButton();el('book-cart-notice').textContent=books.get(active).title+' added to your cart.';});
  document.querySelectorAll('[data-catalogue]').forEach(a=>a.addEventListener('click',()=>{if(pane.dataset.view||filter!=='all'){browse(false,true,false);route('#catalogue-title',true);}}));
- el('home-logo').addEventListener('click',()=>{if(!pane.inert){browse(false,true,false);route('',true);}});
+ el('home-logo').addEventListener('click',()=>{if(pane.dataset.view||!pane.inert||location.hash){browse(false,true,false);route('',true);}});
  function applyRoute(){
    const hash=location.hash;
    const slug=hash.startsWith('#book-')?hash.slice(6):null;
    if((slug&&books.has(slug))||hash==='#preorder-cart'||hash==='#account'||hash==='#little-readers'||hash==='#about'||hash==='#submissions'){
-     if(pane.inert){pending=hash;el('wish').click();return;}
+     el('page').dispatchEvent(new Event('navigate-direct'));
      if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else if(hash==='#little-readers')showInformation('readers','readers-title');else if(hash==='#about')showInformation('about','about-title');else if(hash==='#submissions')showInformation('submissions','submissions-title');else showCart(false);
    }else if(!pane.inert){browse(false,false,false);}
  }
- el('page').addEventListener('catalogue-ready',()=>{if(pending){pending=null;applyRoute();}});
  window.addEventListener('popstate',applyRoute);
  function navigate(hash){route(hash);applyRoute();}
  const tabs=[...document.querySelectorAll('.collection-tab')], sections=[...document.querySelectorAll('[data-collection]')];
