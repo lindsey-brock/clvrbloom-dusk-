@@ -74,7 +74,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 /* Publisher wordmark and catalogue, using the existing dusk palette. */
 .logo{gap:.22em;font-family:var(--display);font-size:clamp(23px,3vw,34px);font-weight:500;letter-spacing:-.045em;line-height:.95}
 .wordmark{display:inline-flex;flex-direction:row;align-items:baseline;gap:.23em;white-space:nowrap}
-.wordmark i{font-weight:400;font-size:.96em;letter-spacing:-.015em}
+.wordmark i{font-weight:400;font-size:.96em;letter-spacing:-.015em;color:var(--accent)}
 .logo .bloom{width:1.17em;height:1.45em;flex:none;margin-top:0}
 .catalogue-content{max-width:760px;margin:0 auto;padding:10px 24px 70px;text-align:center;position:relative}
 .catalogue-content h2{margin:0 0 24px;font-family:var(--display);font-size:clamp(48px,6vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
@@ -323,7 +323,7 @@ html.cart-drawer-open{overflow:hidden}
 @keyframes cart-dim{from{opacity:0}to{opacity:1}}
 .cart-drawer-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:24px 24px 20px;border-bottom:1px solid var(--rule)}
 .cart-drawer h2{margin:0;color:var(--ink);font:400 33px/1.1 'Milonga',Georgia,serif;letter-spacing:-.03em}
-.cart-drawer-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.cart-drawer-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(252,235,214,.55);border-radius:50%;background:rgba(252,235,214,.06);color:var(--ink);cursor:pointer}
 .cart-drawer-close:hover{border-color:var(--accent);color:var(--accent)}
 .cart-drawer-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px}
 .cart-drawer .cart-summary{margin:0;font-size:16px}
@@ -544,7 +544,7 @@ html.cart-drawer-open{overflow:hidden}
   <header class="cart-drawer-head">
     <h2 id="cart-title" tabindex="-1">Your pre-order cart</h2>
     <button type="button" class="cart-drawer-close" id="cart-close" aria-label="Close cart" autofocus>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
   </header>
   <div class="cart-drawer-body">
