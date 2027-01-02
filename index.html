@@ -6,12 +6,14 @@
 <meta name="description" content="Dandelion Seed Press — an independent publishing press.">
 <title>Dandelion Seed Press — Ultramarine Dusk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Grenze+Gotisch:wght@700;800&family=Jost:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Milonga&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Grenze+Gotisch:wght@700;800&family=Alegreya+Sans:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: a two-screen track. Screen one is the firefly-lit hero with the star-seeded dandelion; screen two is the four-step wish journey the last seed flies into. */
 :root{
   --night:#0A1756;
   --panel:#101E6E;
+  --navigation-bg:#10194D;
   --ink:#FCEBD6;
   --ink-soft:#E9D8C3;
   --muted:#D9CCB8;
@@ -24,15 +26,15 @@
   --card:rgba(16,30,110,.8);
   --logo:'Forge Garage Blackletter','Grenze Gotisch','UnifrakturCook',Georgia,serif;
   --display:'Newsreader','Iowan Old Style',Georgia,serif;
-  --body:'Jost','Futura','Avenir Next',system-ui,sans-serif;
+  --body:'Alegreya Sans','Avenir Next',system-ui,sans-serif;
   color-scheme: dark;
 }
 html,body{background:var(--night);color:var(--ink)}
 body{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));font-family:var(--body)}
-.page{position:relative;display:flex;flex-direction:column;overflow:hidden;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));height:max(680px, 100svh);background:var(--night)}
+.page{position:relative;display:flex;flex-direction:column;overflow:hidden;overflow:clip;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));height:max(680px, 100svh);background:var(--night)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #sky{z-index:0}#fx{z-index:1}
-.site-header{position:relative;z-index:3;flex:0 0 auto}
+.site-header{position:relative;z-index:3;flex:0 0 auto;background:var(--navigation-bg)}
 .track{position:relative;z-index:2;display:flex;flex:1 1 0;min-height:0;width:200%;height:auto;transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
 .pane{width:50%;height:100%;position:relative;min-width:0;box-sizing:border-box}
 .gutter{padding-inline:max(16px, env(safe-area-inset-left, 0px), 4.2vw) max(16px, env(safe-area-inset-right, 0px), 2.5vw)}
@@ -73,7 +75,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 /* Publisher wordmark and catalogue, using the existing dusk palette. */
 .logo{gap:.22em;font-family:var(--display);font-size:clamp(23px,3vw,34px);font-weight:500;letter-spacing:-.045em;line-height:.95}
 .wordmark{display:inline-flex;flex-direction:row;align-items:baseline;gap:.23em;white-space:nowrap}
-.wordmark i{font-weight:400;font-size:.96em;letter-spacing:-.015em}
+.wordmark i{font-weight:400;font-size:.96em;letter-spacing:-.015em;color:var(--accent)}
 .logo .bloom{width:1.17em;height:1.45em;flex:none;margin-top:0}
 .catalogue-content{max-width:760px;margin:0 auto;padding:10px 24px 70px;text-align:center;position:relative}
 .catalogue-content h2{margin:0 0 24px;font-family:var(--display);font-size:clamp(48px,6vw,88px);line-height:1;font-weight:400;letter-spacing:-.035em;color:var(--ink)}
@@ -257,7 +259,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 .about-toggle:hover,.about-toggle[aria-expanded=true]{color:var(--gold)}
 .menu-chevron{width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
 .about-toggle[aria-expanded=true] .menu-chevron{transform:rotate(225deg);margin-top:3px}
-.about-menu-links{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;background:#10226c;border:1px solid var(--rule);box-shadow:0 12px 30px #0006;z-index:5;display:flex;flex-direction:column;padding:7px 0}
+.about-menu-links{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;background:var(--navigation-bg);border:1px solid var(--rule);box-shadow:0 12px 30px #0006;z-index:5;display:flex;flex-direction:column;padding:7px 0}
 .site-header .links .about-menu-links a{display:block;padding:12px 17px;font-size:15px;white-space:nowrap}
 .site-header .links .about-menu-links a:hover{background:#ffffff0b}
 .readers-page,.press-information{padding-block:48px 80px}
@@ -308,6 +310,36 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 }
 </style>
 <style>.onb[data-direct-entry] .spot-area{height:clamp(35px,6vh,70px)}</style>
+<style>
+#hero-tagline,#home-logo{font-family:'Milonga',Georgia,serif}
+.lede{font-weight:400}
+#wish{background:var(--accent);border-color:#ffad7d;border-bottom-color:#b94f24;color:#111a43;font-weight:600;box-shadow:0 6px 24px rgba(254,117,57,.16)}
+#wish:hover{background:#ffad7d;color:#111a43;border-color:#ffd0af;border-bottom-color:#d46534}
+#wish:disabled{opacity:.85}
+html.cart-drawer-open{overflow:hidden}
+.cart-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(470px,100%);height:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-left:1px solid var(--rule);background:var(--navigation-bg);color:var(--ink);box-shadow:-20px 0 60px #0006;overflow:hidden;font-family:var(--body)}
+.cart-drawer[open]{display:flex;flex-direction:column;animation:cart-in .28s cubic-bezier(.22,1,.36,1) both}
+.cart-drawer::backdrop{background:rgba(5,9,30,.54);backdrop-filter:blur(2px);animation:cart-dim .25s ease both}
+@keyframes cart-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes cart-dim{from{opacity:0}to{opacity:1}}
+.cart-drawer-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:24px 24px 20px;border-bottom:1px solid var(--rule)}
+.cart-drawer h2{margin:0;color:var(--ink);font:400 33px/1.1 'Milonga',Georgia,serif;letter-spacing:-.03em}
+.cart-drawer-close{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(252,235,214,.55);border-radius:50%;background:rgba(252,235,214,.06);color:var(--ink);cursor:pointer}
+.cart-drawer-close:hover{border-color:var(--accent);color:var(--accent)}
+.cart-drawer-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px}
+.cart-drawer .cart-summary{margin:0;font-size:16px}
+.cart-drawer .cart-list{margin:18px 0}
+.cart-drawer .cart-item{grid-template-columns:66px minmax(0,1fr) auto;gap:12px;padding:16px 0}
+.cart-drawer .cart-item h3{font-size:21px;overflow-wrap:anywhere}
+.cart-drawer .cart-remove{font-size:14px;padding:8px}
+.cart-drawer .cart-empty{padding:42px 12px;text-align:center;color:var(--ink-soft);border:1px dashed var(--rule);border-radius:5px;font-size:18px}
+.cart-drawer-footer{flex:none;padding:18px 24px max(24px,env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+.cart-drawer-footer .btn{width:100%;background:var(--accent);color:#111a43;border-color:#ffad7d;border-bottom-color:#b94f24;font-weight:600}
+.cart-drawer-footer .btn:hover{background:#ffad7d;border-color:#ffd0af;border-bottom-color:#d46534;color:#111a43}
+@media(max-width:480px){.cart-drawer-head{padding:20px 18px}.cart-drawer h2{font-size:27px}.cart-drawer-body,.cart-drawer-footer{padding-inline:18px}.cart-drawer .cart-item{grid-template-columns:56px minmax(0,1fr) auto;gap:9px}}
+@media(prefers-reduced-motion:reduce){.cart-drawer[open],.cart-drawer::backdrop{animation:none}}
+@media print{.cart-drawer{display:none!important}}
+</style>
 </head>
 <body>
 <div class="page" id="page">
@@ -423,14 +455,6 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
           </div>
         </div>
       </section>
-      <section id="preorder-cart" class="book-page gutter" hidden aria-labelledby="cart-title">
-        <nav class="book-page-nav" aria-label="Cart navigation"><a href="#catalogue-title" data-browse-books>All books</a></nav>
-        <h2 id="cart-title" tabindex="-1">Your pre-order cart</h2>
-        <p class="cart-summary">Save forthcoming books here while you explore the catalogue. This preview does not submit orders or collect payment.</p>
-        <ul class="cart-list" id="cart-list"></ul>
-        <p class="cart-notice" id="cart-status" role="status" aria-live="polite"></p>
-        <a class="link" href="#catalogue-title" data-browse-books>Continue browsing</a>
-      </section>
       <section id="account-page" class="book-page gutter" hidden aria-labelledby="account-title">
         <nav class="book-page-nav" aria-label="Account navigation"><a href="#catalogue-title" data-browse-books>All books</a></nav>
         <div class="account-panel">
@@ -516,6 +540,21 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 
   </div>
 </div>
+
+<dialog id="preorder-cart" class="cart-drawer" aria-labelledby="cart-title">
+  <header class="cart-drawer-head">
+    <h2 id="cart-title" tabindex="-1">Your pre-order cart</h2>
+    <button type="button" class="cart-drawer-close" id="cart-close" aria-label="Close cart" autofocus>
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </header>
+  <div class="cart-drawer-body">
+    <p class="cart-summary">Save forthcoming books here while you explore the catalogue. This preview does not submit orders or collect payment.</p>
+    <ul class="cart-list" id="cart-list"></ul>
+    <p class="cart-notice" id="cart-status" role="status" aria-live="polite"></p>
+  </div>
+  <footer class="cart-drawer-footer"><button type="button" class="btn" id="cart-continue">Continue browsing</button></footer>
+</dialog>
 
 <script>
 (function(){
@@ -689,8 +728,8 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     fairyCue=reduced?null:{start:t,from:fairyFlight[0]||null,contact:false};
     if(reduced) burst(t);
     const delay=reduced?0:FAIRY_APPROACH+1300;
-    setTimeout(()=>{ if(epoch!==navEpoch)return; if(!wished) burst(tNow()); slide(1,tNow()); show(onbPane,true); track.style.transform='translateX(-50%)'; },delay);
-    setTimeout(()=>{ if(epoch!==navEpoch)return; show(heroPane,false); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){}; page.dispatchEvent?.(new Event('catalogue-ready')); },delay+DUR+60);
+    setTimeout(()=>{ if(epoch!==navEpoch)return; if(!wished) burst(tNow()); slide(1,tNow()); onbPane.style.visibility='visible'; track.style.transform='translateX(-50%)'; },delay);
+    setTimeout(()=>{ if(epoch!==navEpoch)return; show(heroPane,false); show(onbPane,true); busy=false; wishBtn.disabled=false; const b=document.getElementById('catalogue-title'); if(b) try{b.focus({preventScroll:true});}catch(e){}; page.dispatchEvent?.(new Event('catalogue-ready')); },delay+DUR+60);
   }
   function goBack(){
     if(directEntry||busy){
@@ -1008,6 +1047,18 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     fairyFlight[0]=f;
     if(f.alpha>.01){
+      // Soft moonlight beneath the body, anchored to her flight pose.
+      ctx.save();
+      ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.scale(f.s,f.s);
+      ctx.translate(-15,32);ctx.scale(1,.70);
+      ctx.globalAlpha=f.alpha*(.92+.08*Math.sin(t/950));
+      const underglow=ctx.createRadialGradient(0,0,0,0,0,82);
+      underglow.addColorStop(0,'rgba(162,205,255,.25)');
+      underglow.addColorStop(.28,'rgba(132,184,255,.16)');
+      underglow.addColorStop(.62,'rgba(119,163,255,.055)');
+      underglow.addColorStop(1,'rgba(119,163,255,0)');
+      ctx.fillStyle=underglow;ctx.fillRect(-82,-82,164,164);
+      ctx.restore();
       drawSilhouette(f,t);
       // A concentrated blue-white glow blooms inside her palm on command.
       const a=fairyCue?clamp((t-fairyCue.start)/700,0,1)*f.alpha:.30;
@@ -1266,14 +1317,14 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 <script>
 (function(){
  const details=[["peter-rabbit", "Picture book series", ["Step into Beatrix Potter’s countryside, where a little rabbit in a blue jacket cannot resist the temptations of Mr. McGregor’s garden. Peter’s mischief, narrow escapes and return to the safety of home introduce a world of determined animals, cosy burrows and everyday adventures.", "The collection brings together selected tales from Potter’s beloved animal stories, celebrating curiosity, independence and the small lessons that can be found close to home."]], ["alice-in-wonderland", "Picture book edition", ["When Alice follows a white rabbit down a rabbit hole, she lands in a world where nothing behaves quite as expected. A curious tea party, a mysterious smiling cat and a queen with peculiar rules turn an ordinary afternoon into an extraordinary adventure.", "This planned illustrated picture-book adaptation introduces young readers to Lewis Carroll’s playful logic, surprising characters and joyful nonsense, inviting them to question the familiar and delight in the unexpected."]], ["pinocchio", "Planned classic reprint", ["Geppetto carves a wooden puppet that springs to life, but Pinocchio soon finds that the world outside his workshop is full of temptations, strange companions and unexpected dangers. His longing to become a real boy leads him through a series of adventures that test his judgment and courage.", "Carlo Collodi’s tale follows a mischievous child learning the value of honesty, responsibility and love, while discovering what it means to care for someone beyond himself."]], ["wizard-of-oz", "Planned classic reprint", ["A cyclone carries Dorothy and her little dog Toto from Kansas into the strange and colourful Land of Oz. Following the yellow brick road to the Emerald City, she meets a scarecrow searching for a brain, a tin woodman longing for a heart and a lion who believes he has no courage.", "Together they face unexpected challenges in their search for the Wizard. L. Frank Baum’s adventure celebrates companionship, resourcefulness and the discovery that the qualities we seek may already be within us."]], ["peter-pan", "Planned classic reprint", ["Peter Pan arrives at the Darling children’s window and carries Wendy, John and Michael away to Neverland, an island of flying children, fairies, pirates and extraordinary adventures. There they encounter the Lost Boys and the formidable Captain Hook.", "J. M. Barrie’s story explores the enchantment and uncertainty of childhood, the pull of home and the tension between the freedom of make-believe and the changes that come with growing up."]], ["treasure-island", "Planned classic reprint", ["When young Jim Hawkins discovers a mysterious treasure map, he sets sail on an expedition that soon becomes far more dangerous than anyone expected. On board the Hispaniola he encounters the charming and unpredictable Long John Silver, whose intentions are not quite what they seem.", "Robert Louis Stevenson’s seafaring adventure is a tale of hidden treasure, shifting loyalties and hard-won courage, inviting readers to consider who deserves their trust and what it means to act bravely."]], ["a-little-princess", "Planned classic reprint", ["Sara Crewe arrives at a London boarding school with a vivid imagination and a comfortable life. When her circumstances suddenly change, she is forced to exchange beautiful rooms and fine clothes for hard work and a lonely attic.", "Yet Sara refuses to let hardship extinguish her kindness or dignity. Frances Hodgson Burnett’s story celebrates the imaginative resilience that helps us endure difficult times, and the generosity that can transform the lives of others."]], ["lantern-fox", "Original picture-book concept", ["In a forest where forgotten wishes lie hidden beneath leaves, a small fox carries a lantern that glows whenever someone hopes for something they cannot put into words. One evening, a mysterious trail leads the fox to an abandoned clearing where the wishes have begun to disappear.", "With the help of creatures who have almost stopped believing in magic, the fox must find the source of the darkness and discover that a wish can become a little brighter when it is shared."]], ["girl-who-caught-a-star", "Original picture-book concept", ["On a night when the stars are unusually quiet, a girl discovers a tiny fallen star tangled in the branches of an enchanted tree. It cannot shine until it returns to the sky, but the path to its home is hidden behind moonlit gardens and sleeping mountains.", "Together they follow mysterious signs through an impossible landscape, meeting guardians who teach them how small acts of kindness can illuminate even the darkest places."]], ["dragon-beneath-the-roots", "Original picture-book concept", ["At the foot of an ancient tree, an inquisitive child finds a door no bigger than a leaf. Beneath the roots lies a forgotten kingdom of miniature towers, moss-covered bridges and a tiny dragon entrusted with protecting its sleeping magic.", "When the kingdom’s light begins to fade, the reluctant dragon must learn to accept help from an unexpected visitor. A whimsical tale of loyalty, wonder and unlikely friendship."]], ["cloud-that-followed-me", "Original picture-book concept", ["One morning a child wakes up with a little grey cloud following everywhere. It drizzles during playtime, hovers over the dinner table and refuses to disappear, no matter how hard the child tries to smile.", "With gentle support, the child begins to notice what the cloud is trying to say, names difficult feelings and learns to make room for sadness without being defined by it. The story opens conversations about emotional acceptance and asking for help."]], ["thread-between-us", "Original picture-book concept", ["When two inseparable friends discover that one of them must move away, they imagine a delicate golden thread running between their homes. At first, the distance feels impossibly large, and there are days when the thread seems almost invisible.", "They discover small ways to stay connected: letters, shared memories and new stories to tell. The thread becomes a metaphor for how attachment can endure change, while leaving room for new friendships and experiences."]], ["little-lantern-of-courage", "Original picture-book concept", ["A small bear longs to explore beyond the familiar edge of the woods, but every unknown sound and shadow feels too big. A trusted friend offers a little lantern, not to banish fear, but to light just the next step.", "The bear learns to pause, ask for support and choose small challenges at a comfortable pace. The story shows children that courage does not require the absence of fear, and that trying again can be enough."]], ["suitcase-full-of-stars", "Astronomy & space", ["An old suitcase opens onto a night sky, carrying a curious child on an imagined journey from Earth and its Moon to our neighbouring planets, the Sun and distant galaxies. Each stop becomes a question about the real universe: what is a star, why does it shine, and how far does its light travel?", "The adventure combines wonder with age-appropriate astronomy, introducing the solar system, stars, galaxies and the immense scale of space. A proposed discovery section would invite children to observe the night sky and compare planets with stars."]], ["whale-i-drew-in-the-sky", "Ocean life & conservation", ["A child sketches a whale drifting above the rooftops and imagines travelling beside it. Looking for the real animal behind the drawing, the child discovers that whales live in oceans, breathe air at the surface and communicate through sounds that can travel underwater.", "The journey introduces marine mammals, migration, ocean habitats and the ways people can help protect them. A proposed discovery section would explore real whale behaviours and help young readers understand why healthy oceans matter."]], ["garden-inside-a-book", "Plants & ecosystems", ["A child opens a book to find a miniature garden growing between its pages. Following a tiny seed through its first roots, shoots and flowers, the child discovers how water, sunlight, soil and air help plants grow, and meets the pollinators that visit their flowers.", "The story connects an imagined garden to real plant life cycles and the interdependence of living things. A proposed discovery section would invite children to observe a seed germinating and look for the relationships between plants, insects and their surroundings."]]];
- const pane=document.getElementById('onb'), shelf=pane.querySelector('.onb-body'), detail=document.getElementById('book-detail'), cartPage=document.getElementById('preorder-cart'), accountPage=document.getElementById('account-page'), readersPage=document.getElementById('little-readers-page'), aboutPage=document.getElementById('about-page'), submissionsPage=document.getElementById('submissions-page');
+ const pane=document.getElementById('onb'), shelf=pane.querySelector('.onb-body'), detail=document.getElementById('book-detail'), cartDrawer=document.getElementById('preorder-cart'), accountPage=document.getElementById('account-page'), readersPage=document.getElementById('little-readers-page'), aboutPage=document.getElementById('about-page'), submissionsPage=document.getElementById('submissions-page');
  const cards=[...document.querySelectorAll('.book-card-link')];
  const books=new Map(cards.map((card,i)=>{
    const [slug,format,synopsis]=details[i];
    return [slug,{slug,format,synopsis,card,title:card.querySelector('h3').textContent,author:card.querySelector('.author')?.textContent||'',collection:card.closest('ul').getAttribute('aria-label'),cover:card.querySelector('.book-cover')}];
  }));
  const key='dandelion-preorder-preview-v1';
- let cart=new Set(), active=null, shelfScroll=0, filter='all', email='';
+ let cart=new Set(), active=null, shelfScroll=0, filter='all', email='', cartTrigger=null;
  try{email=sessionStorage.getItem('dandelion-demo-email')||'';}catch(e){}
  try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))cart=new Set(saved.filter(id=>books.has(id)));}catch(e){}
  const el=id=>document.getElementById(id);
@@ -1283,7 +1334,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
  function show(view){
    const wasShelf=!shelf.hidden;
    if(wasShelf&&view!=='shelf')shelfScroll=pane.scrollTop;
-   shelf.hidden=view!=='shelf';detail.hidden=view!=='book';cartPage.hidden=view!=='cart';accountPage.hidden=view!=='account';readersPage.hidden=view!=='readers';aboutPage.hidden=view!=='about';submissionsPage.hidden=view!=='submissions';
+   shelf.hidden=view!=='shelf';detail.hidden=view!=='book';accountPage.hidden=view!=='account';readersPage.hidden=view!=='readers';aboutPage.hidden=view!=='about';submissionsPage.hidden=view!=='submissions';
    if(view==='shelf'){delete pane.dataset.view;pane.scrollTop=shelfScroll;}
    else{pane.dataset.view=view;pane.scrollTop=0;}
  }
@@ -1309,32 +1360,56 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
    const b=books.get(id), li=document.createElement('li');li.className='cart-item';
    const cover=coverCopy(b);li.append(cover);
    const area=document.createElement('div'),h=document.createElement('h3'),a=document.createElement('a'),p=document.createElement('p');
-   a.href='#book-'+id;a.textContent=b.title;a.addEventListener('click',e=>{e.preventDefault();showBook(id);});h.append(a);p.textContent='Forthcoming · price to be announced';area.append(h,p);li.append(area);
+   a.href='#book-'+id;a.textContent=b.title;a.addEventListener('click',e=>{e.preventDefault();closeCart(false);navigate('#book-'+id);});h.append(a);p.textContent='Forthcoming · price to be announced';area.append(h,p);li.append(area);
    const remove=document.createElement('button');remove.type='button';remove.className='cart-remove';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+b.title+' from cart');
-   remove.addEventListener('click',()=>{cart.delete(id);saveCart();renderCart();el('cart-status').textContent=b.title+' removed.';el('cart-title').focus({preventScroll:true});});
+   remove.addEventListener('click',()=>{cart.delete(id);saveCart();if(active)bookButton();renderCart();el('cart-status').textContent=b.title+' removed.';el('cart-title').focus({preventScroll:true});});
    li.append(remove);return li;
  }
  function renderCart(){
    const list=el('cart-list');list.replaceChildren(...[...cart].map(makeCartRow));
-   if(!cart.size){const li=document.createElement('li');li.textContent='Your cart is empty.';list.append(li);}
+   if(!cart.size){const li=document.createElement('li');li.className='cart-empty';li.textContent='Your cart is empty.';list.append(li);}
  }
- function showCart(updateURL=true){show('cart');renderCart();el('cart-status').textContent='';if(updateURL)route('#preorder-cart');el('cart-title').focus({preventScroll:true});}
+ function showCart(trigger=document.activeElement, message=''){
+   renderCart();el('cart-status').textContent=message;
+   if(cartDrawer.open)return;
+   cartTrigger=trigger;cartDrawer.showModal();document.documentElement.classList.add('cart-drawer-open');
+   el('cart-close').focus({preventScroll:true});
+ }
+ function closeCart(restore=true){
+   if(!cartDrawer.open)return;
+   const target=cartTrigger;cartTrigger=null;
+   cartDrawer.close();document.documentElement.classList.remove('cart-drawer-open');
+   if(restore){
+     const fallback=document.querySelector('.header-cart');
+     (target?.isConnected&&!target.disabled&&target.getClientRects().length?target:fallback)?.focus({preventScroll:true});
+   }
+ }
+ el('cart-close').addEventListener('click',()=>closeCart());
+ el('cart-continue').addEventListener('click',()=>closeCart());
+ cartDrawer.addEventListener('cancel',e=>{e.preventDefault();closeCart();});
+ cartDrawer.addEventListener('close',()=>document.documentElement.classList.remove('cart-drawer-open'));
+ cartDrawer.addEventListener('click',e=>{
+   if(e.target!==cartDrawer)return;const r=cartDrawer.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeCart();
+ });
  function browse(updateURL=true,reset=false,focus=true){
    const former=active;if(reset){shelfScroll=0;setFilter('all');}show('shelf');active=null;
    if(updateURL)route('#catalogue-title');if(focus){const target=!reset&&former?books.get(former)?.card:el('catalogue-title');target?.focus({preventScroll:true});}
  }
  cards.forEach(card=>card.addEventListener('click',e=>{e.preventDefault();showBook(card.dataset.book);}));
- document.querySelectorAll('[data-open-cart]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();navigate('#preorder-cart');}));
+ document.querySelectorAll('[data-open-cart]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showCart(a);}));
  document.querySelectorAll('[data-browse-books]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();browse(true,true);}));
- el('add-preorder').addEventListener('click',()=>{if(!active||cart.has(active))return;cart.add(active);saveCart();bookButton();el('book-cart-notice').textContent=books.get(active).title+' added to your cart.';});
+ el('add-preorder').addEventListener('click',()=>{if(!active||cart.has(active))return;cart.add(active);saveCart();bookButton();el('book-cart-notice').textContent=books.get(active).title+' added to your cart.';showCart(el('add-preorder'),books.get(active).title+' added to your cart.');});
  document.querySelectorAll('[data-catalogue]').forEach(a=>a.addEventListener('click',()=>{if(pane.dataset.view||filter!=='all'){browse(false,true,false);route('#catalogue-title',true);}}));
  el('home-logo').addEventListener('click',()=>{if(pane.dataset.view||!pane.inert||location.hash){browse(false,true,false);route('',true);}});
  function applyRoute(){
    const hash=location.hash;
    const slug=hash.startsWith('#book-')?hash.slice(6):null;
-   if((slug&&books.has(slug))||hash==='#preorder-cart'||hash==='#account'||hash==='#little-readers'||hash==='#about'||hash==='#submissions'){
+   if(hash==='#preorder-cart'){route('',true);showCart();return;}
+   closeCart(false);
+   if((slug&&books.has(slug))||hash==='#account'||hash==='#little-readers'||hash==='#about'||hash==='#submissions'){
      el('page').dispatchEvent(new Event('navigate-direct'));
-     if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else if(hash==='#little-readers')showInformation('readers','readers-title');else if(hash==='#about')showInformation('about','about-title');else if(hash==='#submissions')showInformation('submissions','submissions-title');else showCart(false);
+     if(slug)showBook(slug,false);else if(hash==='#account')showAccount(false);else if(hash==='#little-readers')showInformation('readers','readers-title');else if(hash==='#about')showInformation('about','about-title');else if(hash==='#submissions')showInformation('submissions','submissions-title');
    }else if(!pane.inert){browse(false,false,false);}
  }
  window.addEventListener('popstate',applyRoute);
