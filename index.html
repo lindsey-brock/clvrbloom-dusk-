@@ -13,6 +13,7 @@
 :root{
   --night:#0A1756;
   --panel:#101E6E;
+  --navigation-bg:#10194D;
   --ink:#FCEBD6;
   --ink-soft:#E9D8C3;
   --muted:#D9CCB8;
@@ -33,7 +34,7 @@ body{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16
 .page{position:relative;display:flex;flex-direction:column;overflow:hidden;overflow:clip;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px)));height:max(680px, 100svh);background:var(--night)}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 #sky{z-index:0}#fx{z-index:1}
-.site-header{position:relative;z-index:3;flex:0 0 auto}
+.site-header{position:relative;z-index:3;flex:0 0 auto;background:var(--navigation-bg)}
 .track{position:relative;z-index:2;display:flex;flex:1 1 0;min-height:0;width:200%;height:auto;transition:transform 1.6s cubic-bezier(.65,0,.35,1)}
 .pane{width:50%;height:100%;position:relative;min-width:0;box-sizing:border-box}
 .gutter{padding-inline:max(16px, env(safe-area-inset-left, 0px), 4.2vw) max(16px, env(safe-area-inset-right, 0px), 2.5vw)}
@@ -258,7 +259,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 .about-toggle:hover,.about-toggle[aria-expanded=true]{color:var(--gold)}
 .menu-chevron{width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
 .about-toggle[aria-expanded=true] .menu-chevron{transform:rotate(225deg);margin-top:3px}
-.about-menu-links{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;background:#10226c;border:1px solid var(--rule);box-shadow:0 12px 30px #0006;z-index:5;display:flex;flex-direction:column;padding:7px 0}
+.about-menu-links{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;background:var(--navigation-bg);border:1px solid var(--rule);box-shadow:0 12px 30px #0006;z-index:5;display:flex;flex-direction:column;padding:7px 0}
 .site-header .links .about-menu-links a{display:block;padding:12px 17px;font-size:15px;white-space:nowrap}
 .site-header .links .about-menu-links a:hover{background:#ffffff0b}
 .readers-page,.press-information{padding-block:48px 80px}
@@ -316,7 +317,7 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
 #wish:hover{background:#ffad7d;color:#111a43;border-color:#ffd0af;border-bottom-color:#d46534}
 #wish:disabled{opacity:.85}
 html.cart-drawer-open{overflow:hidden}
-.cart-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(470px,100%);height:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-left:1px solid var(--rule);background:linear-gradient(165deg,#172b86 0%,#10194a 62%,#211828 100%);color:var(--ink);box-shadow:-20px 0 60px #0006;overflow:hidden;font-family:var(--body)}
+.cart-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(470px,100%);height:100%;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-left:1px solid var(--rule);background:var(--navigation-bg);color:var(--ink);box-shadow:-20px 0 60px #0006;overflow:hidden;font-family:var(--body)}
 .cart-drawer[open]{display:flex;flex-direction:column;animation:cart-in .28s cubic-bezier(.22,1,.36,1) both}
 .cart-drawer::backdrop{background:rgba(5,9,30,.54);backdrop-filter:blur(2px);animation:cart-dim .25s ease both}
 @keyframes cart-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
