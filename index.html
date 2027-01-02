@@ -1008,6 +1008,18 @@ h1 em{display:block;font-style:italic;color:var(--accent);text-shadow:0 0 28px r
     }
     fairyFlight[0]=f;
     if(f.alpha>.01){
+      // Soft moonlight beneath the body, anchored to her flight pose.
+      ctx.save();
+      ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.scale(f.s,f.s);
+      ctx.translate(-15,32);ctx.scale(1,.70);
+      ctx.globalAlpha=f.alpha*(.92+.08*Math.sin(t/950));
+      const underglow=ctx.createRadialGradient(0,0,0,0,0,82);
+      underglow.addColorStop(0,'rgba(162,205,255,.25)');
+      underglow.addColorStop(.28,'rgba(132,184,255,.16)');
+      underglow.addColorStop(.62,'rgba(119,163,255,.055)');
+      underglow.addColorStop(1,'rgba(119,163,255,0)');
+      ctx.fillStyle=underglow;ctx.fillRect(-82,-82,164,164);
+      ctx.restore();
       drawSilhouette(f,t);
       // A concentrated blue-white glow blooms inside her palm on command.
       const a=fairyCue?clamp((t-fairyCue.start)/700,0,1)*f.alpha:.30;
