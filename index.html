@@ -958,6 +958,29 @@ html.cart-drawer-open{overflow:hidden}
     shape(()=>{M(-8,-28);Q(-14,-30,-18,-23);Q(-22,-17,ex,ey);Q(hx+10,hy+5,hx+3,hy+3);L(hx,hy);Q(hx-1,hy-2,hx+3,hy-1);L(hx+8,hy+1);Q(ex-4,ey-5,ex+1,ey-5);Q(-19,-24,-13,-31);Q(-10,-32,-8,-28)},body,rim,.55);
     ctx.restore();
   }
+  // Cache a body-only, moonlit silhouette in sprite coordinates. The glow
+  // follows the articulated hand and stays visible independently of the wings.
+  const bodyPad=96, bodyPoseCanvas=document.createElement('canvas'), bodyLitCanvas=document.createElement('canvas');
+  bodyPoseCanvas.width=bodyLitCanvas.width=768+bodyPad*2;
+  bodyPoseCanvas.height=bodyLitCanvas.height=512+bodyPad*2;
+  const bodyPoseCtx=bodyPoseCanvas.getContext('2d'),bodyLitCtx=bodyLitCanvas.getContext('2d');
+  let lastBodyAngle=null;
+  function litBody(f){
+    const angle=Math.round(armAngle(f)*200)/200;
+    if(lastBodyAngle===angle)return bodyLitCanvas;
+    lastBodyAngle=angle;
+    const c=bodyPoseCtx,w=bodyPoseCanvas.width,h=bodyPoseCanvas.height;
+    c.clearRect(0,0,w,h);c.save();c.translate(bodyPad,bodyPad);
+    c.save();c.beginPath();c.rect(0,0,596,512);c.clip();c.drawImage(bodySprite,0,0,768,512);c.restore();
+    c.save();c.translate(elbow.x,elbow.y);c.rotate(angle);c.translate(-elbow.x,-elbow.y);
+    c.beginPath();c.rect(588,194,180,90);c.clip();c.drawImage(bodySprite,0,0,768,512);c.restore();c.restore();
+    const g=bodyLitCtx;g.clearRect(0,0,w,h);g.save();
+    // Broad soft spill plus an icy, delicate rim, without lightening the body.
+    g.shadowColor='rgba(141,197,255,.82)';g.shadowBlur=52;g.drawImage(bodyPoseCanvas,0,0);
+    g.shadowColor='rgba(198,231,255,.87)';g.shadowBlur=11;g.drawImage(bodyPoseCanvas,0,0);
+    g.restore();
+    return bodyLitCanvas;
+  }
   function drawSilhouette(f,t){
     if(!spriteReady()){drawVectorSilhouette(f,t);return;}
     ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.scale(f.s,f.s);ctx.globalAlpha=f.alpha;
@@ -967,9 +990,7 @@ html.cart-drawer-open{overflow:hidden}
     // Draw the isolated figure in its original diagonal flight pose. A tiny
     // elbow rotation lets her lead hand reach forward without distorting her anatomy.
     ctx.save();ctx.scale(bodyScale,bodyScale);ctx.translate(-bodyOrigin.x,-bodyOrigin.y);
-    ctx.save();ctx.beginPath();ctx.rect(0,0,596,512);ctx.clip();ctx.drawImage(bodySprite,0,0,768,512);ctx.restore();
-    ctx.save();ctx.translate(elbow.x,elbow.y);ctx.rotate(armAngle(f));ctx.translate(-elbow.x,-elbow.y);
-    ctx.beginPath();ctx.rect(588,194,180,90);ctx.clip();ctx.drawImage(bodySprite,0,0,768,512);ctx.restore();
+    ctx.drawImage(litBody(f),-bodyPad,-bodyPad);
     ctx.restore();ctx.restore();
   }
   function dustMote(x,y,t,k,alpha=1){
@@ -1047,17 +1068,17 @@ html.cart-drawer-open{overflow:hidden}
     }
     fairyFlight[0]=f;
     if(f.alpha>.01){
-      // Soft moonlight beneath the body, anchored to her flight pose.
+      // A soft moonlit halo surrounds her head, torso and trailing legs.
       ctx.save();
       ctx.translate(f.x,f.y);ctx.rotate(f.rot);ctx.scale(f.s,f.s);
-      ctx.translate(-15,32);ctx.scale(1,.70);
-      ctx.globalAlpha=f.alpha*(.92+.08*Math.sin(t/950));
-      const underglow=ctx.createRadialGradient(0,0,0,0,0,82);
-      underglow.addColorStop(0,'rgba(162,205,255,.25)');
-      underglow.addColorStop(.28,'rgba(132,184,255,.16)');
-      underglow.addColorStop(.62,'rgba(119,163,255,.055)');
+      ctx.translate(-8,12);ctx.rotate(-.30);ctx.scale(1,.78);
+      ctx.globalAlpha=f.alpha*(.96+.04*Math.sin(t/950));
+      const underglow=ctx.createRadialGradient(0,0,0,0,0,104);
+      underglow.addColorStop(0,'rgba(171,215,255,.48)');
+      underglow.addColorStop(.28,'rgba(153,196,255,.32)');
+      underglow.addColorStop(.62,'rgba(129,170,255,.12)');
       underglow.addColorStop(1,'rgba(119,163,255,0)');
-      ctx.fillStyle=underglow;ctx.fillRect(-82,-82,164,164);
+      ctx.fillStyle=underglow;ctx.fillRect(-104,-104,208,208);
       ctx.restore();
       drawSilhouette(f,t);
       // A concentrated blue-white glow blooms inside her palm on command.
